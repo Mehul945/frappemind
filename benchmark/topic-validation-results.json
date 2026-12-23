@@ -1,0 +1,74 @@
+[
+  {
+    "question": "What makes an item qualify for automatic reordering at a warehouse?",
+    "expected": "reorder",
+    "actual": "reorder",
+    "pass": true
+  },
+  {
+    "question": "In which sequence do eligible putaway locations get filled?",
+    "expected": "putaway",
+    "actual": "putaway",
+    "pass": true
+  },
+  {
+    "question": "What inventory changes if I deliver products together at a single selling price?",
+    "expected": "bundle",
+    "actual": "rate",
+    "pass": false
+  },
+  {
+    "question": "Can we keep a customer's units aside in the warehouse until next week?",
+    "expected": "reserve",
+    "actual": "stock",
+    "pass": false
+  },
+  {
+    "question": "When moving stock to another branch can I show goods in transit until it arrives?",
+    "expected": "transit",
+    "actual": "transit",
+    "pass": true
+  },
+  {
+    "question": "Would Auto Repeat work for a recurring sales bill?",
+    "expected": "repeat",
+    "actual": "repeat",
+    "pass": true
+  },
+  {
+    "question": "Can queued jobs with the same job ID be deduplicated?",
+    "expected": "duplicateJob",
+    "actual": "jobs",
+    "pass": false
+  },
+  {
+    "question": "My background worker tries to read a record too early, before the transaction commits. How to delay it?",
+    "expected": "commitJob",
+    "actual": "jobs",
+    "pass": false
+  },
+  {
+    "question": "How can I roll back to a savepoint without cancelling the whole batch?",
+    "expected": "savepoint",
+    "actual": "savepoint",
+    "pass": true
+  },
+  {
+    "question": "How do I know whether a field changed while saving a document?",
+    "expected": "changed",
+    "actual": "changed",
+    "pass": true
+  },
+  {
+    "question": "Can get_list return one column rather than dictionaries?",
+    "expected": "pluck",
+    "actual": "pluck",
+    "pass": true
+  },
+  {
+    "question": "Will frappe.db.set_value run my validate handler?",
+    "expected": "direct",
+    "actual": "direct",
+    "pass": true
+  }
+]

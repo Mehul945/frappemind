@@ -1,0 +1,1526 @@
+{
+  "fields": [
+    {
+      "question": "What is the type of field remarks in Purchase Invoice Advance?",
+      "expected": [
+        "remarks",
+        "Remarks",
+        "Text",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field rate in Landed Cost Item?",
+      "expected": [
+        "rate",
+        "Rate",
+        "Currency",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field warehouse in Subcontracting Receipt Item?",
+      "expected": [
+        "warehouse",
+        "Accepted Warehouse",
+        "Link",
+        "Warehouse"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field over_picking_allowance in Stock Settings?",
+      "expected": [
+        "over_picking_allowance",
+        "Over Picking Allowance (%)",
+        "Percent",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field purpose in Asset Movement?",
+      "expected": [
+        "purpose",
+        "Purpose",
+        "Select",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field from_date in Employee Internal Work History?",
+      "expected": [
+        "from_date",
+        "From Date",
+        "Date",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field item_serial_no in Quality Inspection?",
+      "expected": [
+        "item_serial_no",
+        "Item Serial No",
+        "Link",
+        "Serial No"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field sales_partner in Sales Invoice?",
+      "expected": [
+        "sales_partner",
+        "Sales Partner",
+        "Link",
+        "Sales Partner"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field customer_pos_id in Customer?",
+      "expected": [
+        "customer_pos_id",
+        "Customer POS ID",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field update_bom_costs_automatically in Manufacturing Settings?",
+      "expected": [
+        "update_bom_costs_automatically",
+        "Update BOM Cost Automatically",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field prevent_pos in Supplier Scorecard Scoring Standing?",
+      "expected": [
+        "prevent_pos",
+        "Prevent Purchase Orders",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field item_name in BOM Explosion Item?",
+      "expected": [
+        "item_name",
+        "Item Name",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field stock_qty in Material Request Item?",
+      "expected": [
+        "stock_qty",
+        "Stock Qty",
+        "Float",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field user_remark in Bank Transaction Rule Accounts?",
+      "expected": [
+        "user_remark",
+        "User Remark",
+        "Small Text",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field reference_doctype in Unreconcile Payment Entries?",
+      "expected": [
+        "reference_doctype",
+        "Reference Type",
+        "Link",
+        "DocType"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field discount_amount in Purchase Invoice Item?",
+      "expected": [
+        "discount_amount",
+        "Discount Amount",
+        "Currency",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field amended_from in Master Production Schedule?",
+      "expected": [
+        "amended_from",
+        "Amended From",
+        "Link",
+        "Master Production Schedule"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field net_rate in Sales Order Item?",
+      "expected": [
+        "net_rate",
+        "Net Rate",
+        "Currency",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field subcontracted_item in Stock Entry Detail?",
+      "expected": [
+        "subcontracted_item",
+        "Subcontracted Item",
+        "Link",
+        "Item"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field company in Mode of Payment Account?",
+      "expected": [
+        "company",
+        "Company",
+        "Link",
+        "Company"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field default_price_list in Item Default?",
+      "expected": [
+        "default_price_list",
+        "Default Price List",
+        "Link",
+        "Price List"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field create_user_permission in Employee?",
+      "expected": [
+        "create_user_permission",
+        "Create User Permission",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field total_outgoing_value in Stock Entry?",
+      "expected": [
+        "total_outgoing_value",
+        "Total Outgoing Value (Consumption)",
+        "Currency",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field produced_qty in Production Plan Item?",
+      "expected": [
+        "produced_qty",
+        "Produced Qty",
+        "Float",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field current_node in Bisect Accounting Statements?",
+      "expected": [
+        "current_node",
+        "Current Node",
+        "Link",
+        "Bisect Nodes"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field is_cash_or_non_trade_discount in Sales Invoice?",
+      "expected": [
+        "is_cash_or_non_trade_discount",
+        "Is Cash or Non Trade Discount",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field publish_date in Video?",
+      "expected": [
+        "publish_date",
+        "Publish Date",
+        "Date",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field credit_months in Payment Terms Template Detail?",
+      "expected": [
+        "credit_months",
+        "Credit Months",
+        "Int",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field minute in Quality Meeting Minutes?",
+      "expected": [
+        "minute",
+        "Minute",
+        "Text Editor",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field reading_4 in Quality Inspection Reading?",
+      "expected": [
+        "reading_4",
+        "Reading 4",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field dunning_type in Dunning Type?",
+      "expected": [
+        "dunning_type",
+        "Dunning Type",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field manufacturing_time_in_mins in Item Lead Time?",
+      "expected": [
+        "manufacturing_time_in_mins",
+        "Manufacturing Time",
+        "Int",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field company in Putaway Rule?",
+      "expected": [
+        "company",
+        "Company",
+        "Link",
+        "Company"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field item_code in Serial No?",
+      "expected": [
+        "item_code",
+        "Item Code",
+        "Link",
+        "Item"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field proforma_date in Proforma Invoice?",
+      "expected": [
+        "proforma_date",
+        "Date",
+        "Date",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field pdf_name in Process Statement Of Accounts?",
+      "expected": [
+        "pdf_name",
+        "PDF Name",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field letter_head in Dunning?",
+      "expected": [
+        "letter_head",
+        "Letter Head",
+        "Link",
+        "Letter Head"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field quality_inspection_required in Work Order Operation?",
+      "expected": [
+        "quality_inspection_required",
+        "Quality Inspection Required",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field company in Bisect Accounting Statements?",
+      "expected": [
+        "company",
+        "Company",
+        "Link",
+        "Company"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field add_to_transit in Stock Entry Type?",
+      "expected": [
+        "add_to_transit",
+        "Add to Transit",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field pricing_rules in Purchase Order?",
+      "expected": [
+        "pricing_rules",
+        "Purchase Order Pricing Rule",
+        "Table",
+        "Pricing Rule Detail"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field purchase_date in Asset?",
+      "expected": [
+        "purchase_date",
+        "Purchase Date",
+        "Date",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field in_words in Purchase Order?",
+      "expected": [
+        "in_words",
+        "In Words",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field taxes_and_charges in Delivery Note?",
+      "expected": [
+        "taxes_and_charges",
+        "Sales Taxes and Charges Template",
+        "Link",
+        "Sales Taxes and Charges Template"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field count in Shipment Parcel?",
+      "expected": [
+        "count",
+        "Count",
+        "Int",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field credit_balance in Email Digest?",
+      "expected": [
+        "credit_balance",
+        "Bank Credit Balance",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field conversion_factor in Purchase Receipt Item?",
+      "expected": [
+        "conversion_factor",
+        "Conversion Factor",
+        "Float",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field parent_item in Packed Item?",
+      "expected": [
+        "parent_item",
+        "Parent Item",
+        "Link",
+        "Item"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field fetch_timesheet_in_sales_invoice in Projects Settings?",
+      "expected": [
+        "fetch_timesheet_in_sales_invoice",
+        "Fetch Timesheet in Sales Invoice",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field asset in Asset Capitalization Asset Item?",
+      "expected": [
+        "asset",
+        "Asset",
+        "Link",
+        "Asset"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field lft in Account?",
+      "expected": [
+        "lft",
+        "Lft",
+        "Int",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field customer_name in Process Statement Of Accounts Customer?",
+      "expected": [
+        "customer_name",
+        "Customer Name",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field from in Call Log?",
+      "expected": [
+        "from",
+        "From",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field project in Production Plan?",
+      "expected": [
+        "project",
+        "Project",
+        "Link",
+        "Project"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field tariff_number in Customs Tariff Number?",
+      "expected": [
+        "tariff_number",
+        "Tariff Number",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field exchange_rate in Process Payment Reconciliation Log Allocations?",
+      "expected": [
+        "exchange_rate",
+        "Exchange Rate",
+        "Float",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field incoterm in Shipment?",
+      "expected": [
+        "incoterm",
+        "Incoterm",
+        "Link",
+        "Incoterm"
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field min_order_qty in Material Request Plan Item?",
+      "expected": [
+        "min_order_qty",
+        "Minimum Order Quantity",
+        "Float",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field skip_unchanged_entries in Repost Item Valuation?",
+      "expected": [
+        "skip_unchanged_entries",
+        "Skip Unchanged Entries",
+        "Check",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field account_head in Sales Taxes and Charges?",
+      "expected": [
+        "account_head",
+        "Account Head",
+        "Link",
+        "Account"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field slug in Flow Tool?",
+      "expected": [
+        "slug",
+        "Function Name",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field page_route in Form Tour?",
+      "expected": [
+        "page_route",
+        "Page Route",
+        "Small Text",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field doc_type in DuckDB Sync?",
+      "expected": [
+        "doc_type",
+        "Doctype",
+        "Link",
+        "DocType"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field font in Print Settings?",
+      "expected": [
+        "font",
+        "Font",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field allow_rename in DocType?",
+      "expected": [
+        "allow_rename",
+        "Allow Rename",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field has_web_view in DocType?",
+      "expected": [
+        "has_web_view",
+        "Has Web View",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field user in Contact?",
+      "expected": [
+        "user",
+        "User Id",
+        "Link",
+        "User"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field login_required in Web Form?",
+      "expected": [
+        "login_required",
+        "Login required",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field client_script in DocType Layout?",
+      "expected": [
+        "client_script",
+        "Client Script",
+        "Code",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field message_id in Email Queue?",
+      "expected": [
+        "message_id",
+        "Message ID",
+        "Small Text",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field workflow_name in Workflow?",
+      "expected": [
+        "workflow_name",
+        "Workflow Name",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field event_frequency in Server Script?",
+      "expected": [
+        "event_frequency",
+        "Event Frequency",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field exception in Data Import Log?",
+      "expected": [
+        "exception",
+        "Exception",
+        "Text",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field contact in Security Settings Contact?",
+      "expected": [
+        "contact",
+        "Contact",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field show_dashboard in Customize Form Field?",
+      "expected": [
+        "show_dashboard",
+        "Show Dashboard",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field track_email_status in Email Account?",
+      "expected": [
+        "track_email_status",
+        "Track Email Status",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field signature in Email Account?",
+      "expected": [
+        "signature",
+        "Signature",
+        "Text Editor",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field report_name in Dashboard Chart?",
+      "expected": [
+        "report_name",
+        "Report Name",
+        "Link",
+        "Report"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field list_columns in Web Form?",
+      "expected": [
+        "list_columns",
+        "List Columns",
+        "Table",
+        "Web Form List Column"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field is_spam in Email Rule?",
+      "expected": [
+        "is_spam",
+        "Is Spam",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field frequency in Scheduled Job Type?",
+      "expected": [
+        "frequency",
+        "Frequency",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field unsubscribe_params in Email Queue?",
+      "expected": [
+        "unsubscribe_params",
+        "Unsubscribe Params",
+        "Code",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field ldap_username_field in LDAP Settings?",
+      "expected": [
+        "ldap_username_field",
+        "LDAP Username Field",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field type in Console Log?",
+      "expected": [
+        "type",
+        "Type",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field method in API Request Log?",
+      "expected": [
+        "method",
+        "Method",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field page_name in Form Tour?",
+      "expected": [
+        "page_name",
+        "Select Page",
+        "Link",
+        "Page"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field share_name in DocShare?",
+      "expected": [
+        "share_name",
+        "Document Name",
+        "Dynamic Link",
+        "share_doctype"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field chart_type in Dashboard Chart?",
+      "expected": [
+        "chart_type",
+        "Chart Type",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field stopped in Scheduled Job Type?",
+      "expected": [
+        "stopped",
+        "Stopped",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field margin_bottom in Print Format?",
+      "expected": [
+        "margin_bottom",
+        "Margin Bottom",
+        "Float",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field time_zone in User?",
+      "expected": [
+        "time_zone",
+        "Time Zone",
+        "Autocomplete",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field delivery_status in Communication?",
+      "expected": [
+        "delivery_status",
+        "Delivery Status",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field title_field in Customize Form?",
+      "expected": [
+        "title_field",
+        "Title Field",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field keep_closed in Sidebar Item?",
+      "expected": [
+        "keep_closed",
+        "Keep Closed",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field app in Sidebar Item Group?",
+      "expected": [
+        "app",
+        "App",
+        "Autocomplete",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field response_headers in Integration Request?",
+      "expected": [
+        "response_headers",
+        "Response Headers",
+        "Code",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field track_views in DocType?",
+      "expected": [
+        "track_views",
+        "Track Views",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field value_to_validate in Onboarding Step?",
+      "expected": [
+        "value_to_validate",
+        "Value to Validate",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field google_calendar in Event?",
+      "expected": [
+        "google_calendar",
+        "Google Calendar",
+        "Link",
+        "Google Calendar"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field order in Kanban Board Column?",
+      "expected": [
+        "order",
+        "Order",
+        "Code",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field notified in Reminder?",
+      "expected": [
+        "notified",
+        "notified",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field bg_color in Desktop Icon?",
+      "expected": [
+        "bg_color",
+        "Background Color",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field parent in Custom DocPerm?",
+      "expected": [
+        "parent",
+        "Reference Document Type",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field path in API Request Log?",
+      "expected": [
+        "path",
+        "Path",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field message in Auto Repeat?",
+      "expected": [
+        "message",
+        "Message",
+        "Text",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field cancel in User Document Type?",
+      "expected": [
+        "cancel",
+        "Cancel",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field block_modules in Module Profile?",
+      "expected": [
+        "block_modules",
+        "Block Modules",
+        "Table",
+        "Block Module"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field designation in Contact?",
+      "expected": [
+        "designation",
+        "Designation",
+        "Data",
+        ""
+      ],
+      "r4": false,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field no_smtp_authentication in Email Account?",
+      "expected": [
+        "no_smtp_authentication",
+        "Disable SMTP server authentication",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field title in Flow Knowledge Base?",
+      "expected": [
+        "title",
+        "Title",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field allow_auto_repeat in Customize Form?",
+      "expected": [
+        "allow_auto_repeat",
+        "Allow Auto Repeat",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field fetch_if_empty in DocField?",
+      "expected": [
+        "fetch_if_empty",
+        "Fetch on Save if Empty",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field steps in Module Onboarding?",
+      "expected": [
+        "steps",
+        "Steps",
+        "Table",
+        "Onboarding Step Map"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field target_value in Data Import Value Mapping?",
+      "expected": [
+        "target_value",
+        "Map To",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field user_id_field in User Type?",
+      "expected": [
+        "user_id_field",
+        "User Id Field",
+        "Select",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field smtp_port in Email Domain?",
+      "expected": [
+        "smtp_port",
+        "Port",
+        "Data",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field phone_nos in Contact?",
+      "expected": [
+        "phone_nos",
+        "Contact Numbers",
+        "Table",
+        "Contact Phone"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field active_domains in Domain Settings?",
+      "expected": [
+        "active_domains",
+        "Active Domains",
+        "Table",
+        "Has Domain"
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field default_outgoing in Email Account?",
+      "expected": [
+        "default_outgoing",
+        "Default Outgoing",
+        "Check",
+        ""
+      ],
+      "r4": true,
+      "r5": true
+    },
+    {
+      "question": "What is the type of field charts in Workspace?",
+      "expected": [
+        "charts",
+        "Charts",
+        "Table",
+        "Workspace Chart"
+      ],
+      "r4": true,
+      "r5": true
+    }
+  ],
+  "methods": [
+    {
+      "question": "Show the Python signature of frappe.utils.data.is_invalid_date_string",
+      "expected": "frappe.utils.data.is_invalid_date_string(date_string)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.background_jobs.get_queues",
+      "expected": "frappe.utils.background_jobs.get_queues(connection=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.remove_unpicklable_values",
+      "expected": "doc.remove_unpicklable_values(state)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_filtered_list_link",
+      "expected": "frappe.utils.data.get_filtered_list_link(doctype, docnames=None, label=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.client.get_doc_permissions",
+      "expected": "frappe.client.get_doc_permissions(doctype, docname)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.update_if_missing",
+      "expected": "doc.update_if_missing(d)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.db.convert_to_lists",
+      "expected": "frappe.db.convert_to_lists(res)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.client.get",
+      "expected": "frappe.client.get(doctype, name=None, filters=None, parent=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.client.rename_doc",
+      "expected": "frappe.client.rename_doc(doctype, old_name, new_name, merge=False)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.now",
+      "expected": "frappe.utils.data.now()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.model.workflow.apply_workflow",
+      "expected": "frappe.model.workflow.apply_workflow(doc, action)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.init",
+      "expected": "frappe.init(site, sites_path='.', new_site=False, force=False, *, is_request=False, is_job=False)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_thumbnail_base64_for_image",
+      "expected": "frappe.utils.data.get_thumbnail_base64_for_image(src)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.db.execution_timeout",
+      "expected": "frappe.db.execution_timeout(seconds)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.notify_update",
+      "expected": "doc.notify_update()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.permissions.has_controller_permissions",
+      "expected": "frappe.permissions.has_controller_permissions(doc, ptype, user=None, debug=False)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_absolute_url",
+      "expected": "frappe.utils.data.get_absolute_url(doctype, name)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.add_tag",
+      "expected": "doc.add_tag(tag, color=None, app=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.copy_attachments_from_amended_from",
+      "expected": "doc.copy_attachments_from_amended_from()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.permissions.get_perms_for",
+      "expected": "frappe.permissions.get_perms_for(roles, perm_doctype='DocPerm', filters=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.db.get_global",
+      "expected": "frappe.db.get_global(key, user='__global')",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_first_day",
+      "expected": "frappe.utils.data.get_first_day(dt, d_years=0, d_months=0, as_str=False)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.unlock",
+      "expected": "doc.unlock()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.get_doc_hooks",
+      "expected": "frappe.get_doc_hooks()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.file_manager.add_attachments",
+      "expected": "frappe.utils.file_manager.add_attachments(doctype, name, attachments)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.comma_sep",
+      "expected": "frappe.utils.data.comma_sep(some_list, pattern, add_quotes=True)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.import_doc",
+      "expected": "frappe.import_doc(path)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.load_doc_before_save",
+      "expected": "doc.load_doc_before_save(*, raise_exception=False)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_datetime",
+      "expected": "frappe.utils.data.get_datetime(datetime_str=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.parse_json",
+      "expected": "frappe.utils.data.parse_json(val)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.db.get_value",
+      "expected": "frappe.db.get_value(doctype, filters=None, fieldname='name', ignore=False, as_dict=False, debug=False, order_by=DefaultOrderBy, cache=False, for_update=False, *, run=True, pluck=False, distinct=False, skip_locked=False, wait=True)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.model.naming.set_naming_from_document_naming_rule",
+      "expected": "frappe.model.naming.set_naming_from_document_naming_rule(doc)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_currency_precision",
+      "expected": "frappe.utils.data.get_currency_precision()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.share.get_shared_doctypes",
+      "expected": "frappe.share.get_shared_doctypes(user=None)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.get_system_timezone",
+      "expected": "frappe.utils.data.get_system_timezone()",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.db.sql_ddl",
+      "expected": "frappe.db.sql_ddl(query, debug=False)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.client.submit",
+      "expected": "frappe.client.submit(doc)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of doc.get_field_name_by_key_name",
+      "expected": "doc.get_field_name_by_key_name(key_name)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.data.add_months",
+      "expected": "frappe.utils.data.add_months(date, months)",
+      "found": true
+    },
+    {
+      "question": "Show the Python signature of frappe.utils.caching.request_cache",
+      "expected": "frappe.utils.caching.request_cache(func)",
+      "found": true
+    }
+  ]
+}

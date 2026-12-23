@@ -8,7 +8,20 @@ Use a current browser with WebAssembly SIMD support. From the repository root, s
 
     python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
-Open [FrappeMind Chat](http://127.0.0.1:8080/) or [the archived Revision 3 chat](http://127.0.0.1:8080/revision-3.html). The first load reads about 74 MB of model assets. Keep the eight model segments and workflow checkpoint together in the dist directory.
+Open [FrappeMind Chat](http://127.0.0.1:8080/), [Revision 4](http://127.0.0.1:8080/revision-4.html) or [Revision 3](http://127.0.0.1:8080/revision-3.html). The first load reads about 74 MB of model assets. Keep the eight model segments and workflow checkpoint together in the dist directory.
+
+## Revision 5
+
+Use **Search v16 sources** in the sidebar or the link on the welcome screen. Select a result to see its explanation, code or standard schema and a link to the pinned source. Change the product below the message box to narrow results.
+
+Try these questions in new chats.
+
+- “Why did a reorder fire when there is still stock on the shelf?”
+- “How do I get goods out of a transit warehouse?”
+- “What are the options for Payment Entry payment_type?”
+- “How do I prevent duplicate background jobs with frappe.enqueue?”
+
+The browser still runs FrappeMind 64M. Revision 5 changes retrieval and the chat interface. Direct answers have a v16 reference label. The [benchmark and local 4B experiment](benchmark/README.md) include a separate optional command-line Q&A tool, the raw replies and known errors. The website never sends the question to that server.
 
 ## Try a conversation
 
@@ -21,13 +34,23 @@ For a diagram, try “Draw the approval workflow for purchase orders above ₹50
 ## How it works
 
 - A 63,912,192-parameter model runs in a local WebAssembly worker. A compressed weight difference switches the same model between workflow summaries and individual lookups.
-- Local retrieval covers 81 guides and 6,294 indexed fields. The app also links to manual entries and v16 DocType definitions.
+- The previous 81 guides are joined by 26 reference guides, 10,350 standard fields across 868 DocTypes, and 437 indexed Python signatures with source excerpts. The offline index covers selected material. Some topics still have just a manual link.
 - The 22 walkthroughs combine checked model summaries with authored steps, source links and Mermaid diagrams. A local calculator handles supported orders, payments and warehouse movements.
 - Chats stay in the current tab. Export Markdown to keep a conversation. Check calculations, generated scripts and linked documentation before using them on an ERP site.
 
 ## Tests and training
 
 See [the test and training guide](tests/README.md) for commands, evaluation scope, checkpoint preparation and limitations. The review questions are development regressions. They were used to improve the app.
+
+## Regenerate the source index
+
+Use Python 3.12. Check out [ERPNext 16.64.0](https://github.com/frappe/erpnext/tree/d22758970c61af330a666f1e2720eb8ed78750c4) and [Frappe 16.68.0](https://github.com/frappe/frappe/tree/1e59ebb8121933131de8bea83d58e8e6c80ac43b). Put the two Python package directories under one source root as sources/erpnext and sources/frappe. For separate checkouts use symlinks from that directory to the inner package directories. The build reads local files, so verify each checkout revision first.
+
+    python3 reference/build.py sources
+    node tests/reference.cjs sources
+    node reference/query.cjs "What is a product bundle?"
+
+The compiler reads DocType JSON and Python syntax trees. It excludes layout controls, empty field lists, and private functions. Indexed Python signatures omit annotations. Text is shortened for display. Review notes.js and its source links separately on version changes. The application uses standard definitions, which may differ on a customized site.
 
 ## Attribution
 

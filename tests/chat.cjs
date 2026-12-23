@@ -7,7 +7,13 @@ const { JSDOM } = require("jsdom"),
   { Worker } = require("node:worker_threads");
 const read = (name) => fs.readFileSync("dist/" + name, "utf8");
 const dom = new JSDOM(
-  read(process.env.LEGACY ? "revision-3.html" : "index.html"),
+  read(
+    process.env.BASELINE
+      ? "revision-4.html"
+      : process.env.LEGACY
+        ? "revision-3.html"
+        : "index.html",
+  ),
   {
     runScripts: "outside-only",
     url: "https://example.test",
@@ -124,6 +130,44 @@ async function main() {
     }
     return row;
   }
+  if (process.env.SUITE) {
+    const results = [];
+    for (const [product, question] of require("../benchmark/questions.json")) {
+      run("changeChat(null)");
+      const start = Date.now();
+      w.document.getElementById("ask").value = question;
+      w.document
+        .getElementById("composer")
+        .dispatchEvent(new w.Event("submit", { cancelable: true }));
+      await until(() => !run("busy"));
+      const t = run("current.turns.at(-1)");
+      // Exclude labels, source titles, prompts, related questions and field lists.
+      const answer = [
+        t.text,
+        t.stepBody,
+        t.ref?.signature,
+        t.code,
+        ...Array.from(
+          w.document.querySelectorAll(
+            ".turn:last-child .steps li, .turn:last-child .lesson-tip",
+          ),
+          (el) => el.textContent,
+        ),
+      ]
+        .filter(Boolean)
+        .join("\n");
+      results.push({
+        product,
+        question,
+        answer,
+        mode: t.mode,
+        ms: Date.now() - start,
+      });
+    }
+    fs.writeFileSync(process.env.SUITE, JSON.stringify(results, null, 2));
+    await sleep(800);
+    return;
+  }
   if (process.env.REVIEW) {
     // Specific acceptance criteria for each turn. For calculations check the
     // actual user scenario, never numbers from a generic worked example.
@@ -224,6 +268,48 @@ async function main() {
     if (!process.env.LEGACY) assert.equal(misses.length, 0);
     await sleep(1000);
     return;
+  }
+  if (!process.env.LEGACY && !process.env.BASELINE) {
+    const modal = w.document.getElementById("modal");
+    modal.showModal ||= function () {
+      this.open = true;
+    };
+    modal.close ||= function () {
+      this.open = false;
+    };
+    const search = (term) => {
+      w.document.getElementById("openSources").click();
+      const input = modal.querySelector("input");
+      input.value = term;
+      input.dispatchEvent(new w.Event("input"));
+      return modal.querySelector(".ref-title");
+    };
+    const match = search("Sales Order status");
+    assert.equal(match.textContent, "Sales Order · status");
+    match.click();
+    assert.match(
+      run("toText(current.turns.at(-1))"),
+      /Standard options.*Draft/,
+    );
+    assert(!modal.open);
+    const api = search("frappe.db.exists");
+    assert.equal(api.textContent, "frappe.db.exists");
+    api.click();
+    assert.match(
+      run("toText(current.turns.at(-1))"),
+      /frappe\.db\.exists\(dt, dn/,
+    );
+    await ask("How do I track goods in transit?", undefined, true);
+    assert.equal(
+      w.document.querySelectorAll(".turn:last-child .foot a").length,
+      2,
+    );
+    await ask("How do I prevent duplicate background jobs in frappe.enqueue?");
+    assert.match(run("toText(current.turns.at(-1))"), /deduplicate=True/);
+    const follow = await ask("Show me the code");
+    assert.match(follow.code, /job_id/);
+    assert.equal(follow.ref.key, "duplicateJob");
+    run("changeChat(null)");
   }
   await ask("Hello");
   await ask("How I manage my stock", "stock", true);

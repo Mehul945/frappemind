@@ -1,14 +1,6 @@
-const fs = require("node:fs"),
-  vm = require("node:vm"),
-  assert = require("node:assert/strict");
-const run = vm.createContext({ console });
-vm.runInContext(
-  ["retrieve", "dialogue", "workflows", "cases"]
-    .map((f) => fs.readFileSync("dist/" + f + ".js", "utf8"))
-    .join("\n") + "\nthis.ask=planTurn;",
-  run,
-);
-const { ask } = run;
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const { route: ask } = require("../reference/query.cjs");
 let n = 0;
 function expect(q, pattern, previous) {
   const p = ask(q, previous);

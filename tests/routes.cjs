@@ -11,7 +11,17 @@ vm.runInContext(
     js("workflows") +
     "\n" +
     js("cases") +
-    "\nthis.fn={planTurn,basicPlan,lessons,getDoc,mermaidText}",
+    [
+      "versions",
+      "schema-erpnext",
+      "schema-frappe",
+      "python-api",
+      "notes",
+      "knowledge",
+    ]
+      .map((f) => "\n" + js(f))
+      .join("") +
+    "\nthis.fn={planTurn:v16.route,basicPlan,lessons,getDoc,mermaidText}",
   ctx,
 );
 const { planTurn, basicPlan, lessons, getDoc, mermaidText } = ctx.fn;

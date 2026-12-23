@@ -1,0 +1,14 @@
+[
+ ["Our bins look full but ERPNext raised a Material Request automatically. Can open sales demand explain it?", "reorder"],
+ ["Two putaway destinations are tied. Does remaining room break the tie?", "putaway"],
+ ["Can I sell a kit while keeping the on-hand counts on its parts?", "bundle"],
+ ["We need to set aside inventory promised to a customer. Should I submit a delivery now?", "reserve"],
+ ["My dispatch is on the road. Where can I park the goods until the receiving branch accepts them?", "transit"],
+ ["We bill the client the same amount every month. How do I automate the invoice?", "repeat"],
+ ["Two clicks can start the same worker twice. How do I prevent that?", "duplicateJob"],
+ ["How do I ensure a background task waits until commit?", "commitJob"],
+ ["I want to undo only a single failed row inside a larger import. How do I do this in Python?", "savepoint"],
+ ["How do I get the old value while validating an edited record?", "changed"],
+ ["Can I get only names from a permitted list query?", "pluck"],
+ ["Does a direct database write trigger the normal document validation hooks?", "direct"]
+]

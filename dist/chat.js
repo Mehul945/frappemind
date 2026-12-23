@@ -91,7 +91,7 @@ $("modal").onclick = (e) => {
   }
 };
 $("about").onclick = $("state").onclick = () => {
-  const box = modal("FrappeMind Chat · Revision 4");
+  const box = modal("FrappeMind Chat · Revision 5");
   node(
     box,
     "p",
@@ -101,12 +101,12 @@ $("about").onclick = $("state").onclick = () => {
   node(
     box,
     "p",
-    "For 22 workflows, FrappeMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 3 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
+    "For 22 workflows, FrappeMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 4 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
   );
   node(
     box,
     "p",
-    "The index covers 81 guides and 6,294 selected fields. It also links to 1,034 manual entries and 869 DocType definitions. Follow-ups can reuse the last topic or DocType. This small model may misunderstand questions or give an incomplete answer.",
+    "Search v16 sources covers 10,350 fields in 868 standard DocTypes, 437 Python API entries and 26 topic guides. The original 81 guides and manual links remain available. A v16 source label means the answer comes directly from indexed material. The 4B comparison model is only used in a separate local experiment. Follow-ups can reuse the last topic or DocType. This small model may misunderstand questions or give an incomplete answer.",
   );
   node(box, "h3", "Your data");
   node(
@@ -284,6 +284,64 @@ function fieldTable(p, rows) {
   if (rows.some((r) => r[4]))
     node(p, "small", "* Required in the standard definition.");
 }
+function browseSources(query = "") {
+  const box = modal("Search v16 sources");
+  const scope = $("scope").value;
+  node(
+    box,
+    "p",
+    (scope === "All" ? "ERPNext and Frappe" : scope) +
+      " · Includes standard fields, Python signatures and reference guides. Change the product under the chat box to narrow the search.",
+  );
+  const search = node(box, "input", null, "ref-input");
+  search.type = "search";
+  search.maxLength = 150;
+  search.placeholder = "Try Sales Order status or frappe.db.exists";
+  search.setAttribute("aria-label", "Search reference material");
+  search.value = query;
+  const results = node(box, "div", null, "ref-results");
+  results.setAttribute("aria-live", "polite");
+  const refresh = () => {
+    results.replaceChildren();
+    const rows = v16.search(search.value, scope);
+    if (!rows.length)
+      node(
+        results,
+        "p",
+        "No matching source. Try a shorter name or a different product.",
+      );
+    for (const r of rows) {
+      const row = node(results, "div", null, "ref-result");
+      node(row, "small", r.product + " · " + r.kind);
+      button(
+        row,
+        r.title,
+        () => {
+          if (busy || (!ready && !failure)) {
+            notice("Wait for the current operation to finish.");
+            return;
+          }
+          $("modal").close();
+          if (compact.matches) toggleMenu(false);
+          send(
+            r.kind === "DocType" ? "Show the fields for " + r.title : r.title,
+            r.id,
+          );
+        },
+        "ref-title",
+        "forward",
+      );
+      if (r.kind === "DocType")
+        node(row, "p", r.fields.length + " indexed fields");
+      else node(row, "p", r.signature || r.text);
+    }
+  };
+  search.oninput = refresh;
+  refresh();
+  search.focus();
+}
+$("openSources").onclick = $("searchSources").onclick = () =>
+  browseSources(input.value);
 function showEvidence(t) {
   const d = getDoc(t.docId);
   if (!d) return;
@@ -300,6 +358,24 @@ function showEvidence(t) {
 }
 function toText(t) {
   if (t.mode === "Stopped") return t.text;
+  if (t.ref)
+    return [
+      t.ref.title,
+      t.text,
+      t.ref.signature,
+      t.code &&
+        "\n" +
+          String.fromCharCode(96).repeat(3) +
+          "python\n" +
+          t.code +
+          "\n" +
+          String.fromCharCode(96).repeat(3),
+      t.diagramRequested && graphMarkdown(t),
+      t.ref.url,
+      t.ref.manualURL,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
   if (t.lessonKey) return lessonText(t);
   const d = getDoc(t.docId);
   return [
@@ -342,6 +418,10 @@ function finishUI(t, ui) {
   ui.label.textContent = t.mode;
   ui.response.textContent = t.text;
   ui.response.className = "response";
+  if (t.ref) {
+    ui.body.prepend(node(ui.body, "h3", t.ref.title, "lesson-title"));
+    if (t.ref.signature) node(ui.body, "pre", t.ref.signature);
+  }
   if (t.lessonKey && t.mode !== "Stopped") {
     renderLesson(t, ui);
     return;
@@ -370,6 +450,45 @@ function finishUI(t, ui) {
       const d = getDoc(id);
       external(section, d.title, d.url);
     }
+  }
+  if (t.ref) {
+    const foot = node(ui.body, "div", null, "foot");
+    external(foot, "v16 source", t.ref.url);
+    if (t.ref.manualURL) external(foot, "Manual", t.ref.manualURL);
+    button(
+      foot,
+      "Search sources",
+      () => browseSources(t.ref.title),
+      "link",
+      "search",
+    );
+    button(foot, "", () => copy(toText(t)), "icon", "copy", "Copy answer");
+    const related = {
+      reorder: ["projection", "reserve"],
+      projection: ["reorder", "reserve"],
+      reserve: ["countBlocked", "projection"],
+      countBlocked: ["reserve"],
+      transit: ["putaway"],
+      duplicateJob: ["commitJob"],
+      commitJob: ["duplicateJob", "callback"],
+      callback: ["commitJob", "savepoint"],
+      savepoint: ["callback"],
+      changed: ["direct", "reload"],
+      bulk: ["direct"],
+      cached: ["reload"],
+      pluck: ["perms"],
+      perms: ["pluck"],
+    };
+    const hints = node(ui.body, "div", null, "hints");
+    for (const key of related[t.ref.key] || []) {
+      const r = v16.notes.find((n) => n.key === key);
+      button(hints, r.title, () => send(r.title, r.id));
+    }
+    if (t.tableId)
+      button(hints, "View " + d.title + " fields", () =>
+        send("Show the fields for " + d.title, d.id),
+      );
+    return;
   }
   if (d?.answer && d.answer !== t.text) {
     const detail = node(ui.body, "details");
@@ -503,7 +622,7 @@ function send(question, force) {
   const prev = current.turns.at(-1),
     plan = force?.startsWith("step/")
       ? planTurn(question, { lessonKey: force.split("/")[1] }, current.scope)
-      : planTurn(question, prev, current.scope, force);
+      : v16.route(question, prev, current.scope, force);
   const turn = {
     ...plan,
     question,

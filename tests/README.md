@@ -50,3 +50,14 @@ Run from the source root with jsdom installed as above.
 The comparison replays 28 review messages from tests/review.json, including repeated punctuation controls and linked turns. The checks in tests/chat.cjs look for required output facts, graph nodes, code and references. In the development run, Revision 3 met 9 of 28 checks and Revision 4 met 28 of 28. These prompts informed the fixes. This is a regression comparison, not an estimate of accuracy on novel questions. The 500 arithmetic checks vary amounts and quantities across five patterns. They cover multiple payments, stock movements, deliveries, a linked payment and a warehouse transfer. Other checks cover invalid values, reset behavior, diagram rendering and schema lookups.
 
 Review example workflows against the linked v16 sources. Calculations are limited to explicit quantities and simple amounts in one currency. The natural-language parser can misinterpret unfamiliar phrasing. Complex terms, taxes, discounts, serial and batch tracking, currency conversion and live record lookup are outside the calculator.
+
+## Revision 5
+
+The default suite now loads the v16 reference layer. The chat smoke test also opens source search, selects a field and a signature, verifies the transit diagram and follows up on a job example. The graph suite covers 74 diagrams in a simulated DOM. The [benchmark notes](../benchmark/README.md) describe the comparison, failures, additional samples and the optional command-line experiment. Use BASELINE=1 to load revision-4.html with the archived chat script and original shared assets.
+
+    node tests/reference.cjs
+    node tests/routes.cjs
+    node tests/graphs.cjs
+    node tests/scenarios.cjs
+    node tests/chat.cjs
+    REVIEW=1 node tests/chat.cjs

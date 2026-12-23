@@ -1,0 +1,626 @@
+[
+  {
+    "product": "ERPNext",
+    "question": "The shelf still has plenty but a reorder fired. What quantity is used and what document does the scheduler create?",
+    "r4": {
+      "answer": "Configure scheduler_events in hooks.py and migrate the site. Check that the scheduler and workers are running.\nscheduler_events = {\"daily\": [\"my_app.tasks.send_summary\"]}",
+      "mode": "64M · local answer",
+      "ms": 1005
+    },
+    "r5": {
+      "answer": "ERPNext checks projected quantity for the warehouse or warehouse group on the Item’s reorder row. When it reaches or falls below the configured threshold, the scheduler can create a Material Request of the selected type. Check the automatic reorder setting in Stock Settings, then compare open demand and incoming stock. For example, 30 on hand minus 24 reserved leaves 6 projected. A level of 8 can trigger a request even with 30 on the shelf.",
+      "mode": "v16 · reference guide",
+      "ms": 58
+    },
+    "closed": {
+      "answer": "In ERPNext v16, the quantity used in the reorder is typically the **reorder quantity** defined in the **Reorder Rule** or **Item Reorder Rule**. The scheduler creates a **Purchase Requisition** when a reorder is triggered.  \nExample: If the shelf has 10 units and the reorder quantity is set to 50, the scheduler creates a Purchase Requisition for 50 units when stock falls below the reorder level.",
+      "source": null,
+      "finish": "stop",
+      "ms": 7833
+    },
+    "grounded": {
+      "answer": "The scheduler uses the **projected quantity** (on hand minus reserved stock) to determine if a reorder is needed. In the example, 30 on hand minus 24 reserved leaves 6 projected, and if the reorder level is 8, the scheduler creates a **Material Request**. The quantity used is the projected quantity, not the on-hand stock.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/reorder_item.py#L29",
+      "finish": "stop",
+      "ms": 8346
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "If two putaway rules have the same priority, how does the system decide which warehouse gets goods first?",
+    "r4": {
+      "answer": "Manage stock by recording each receipt, transfer and delivery against the right warehouse. Check the balance for what you have now and the Stock Ledger for what changed.\nSet up your locationsCreate a Warehouse for each place you track, such as Main Store and Shop. Use a separate location for rejected goods if needed.Warehouse\nCreate the itemsIn Item, enable Maintain Stock for physical goods and choose a stock unit such as Nos or Kg. Decide on batch or serial tracking before the first transaction.Item\nEnter the starting balanceFor stock you already own, count each item by warehouse and record its opening quantity and valuation. Skip this if you are starting from zero.Opening Stock\nReceive purchasesWhen goods arrive, create a Purchase Receipt against the order. Put accepted and rejected quantities in the correct warehouses.Purchase Receipt\nMove or issue goodsUse Stock Entry with Material Transfer between warehouses. For internal consumption, choose Material Issue and specify the source warehouse.Stock Entry\nRecord customer shipmentsSubmit a Delivery Note for what leaves the warehouse. If a direct invoice already issued those goods, do not issue them again.Delivery Note\nCheck and correctCheck Quick Stock Balance for a quantity. Use Stock Ledger to trace transactions. Investigate discrepancies before entering a verified physical count in Stock Reconciliation.Quick Stock Balance\nKeep the warehouse and unit consistent on every entry. A common cause of an apparent shortage is checking a different warehouse or posting date.",
+      "mode": "64M summary · guided steps",
+      "ms": 1186
+    },
+    "r5": {
+      "answer": "ERPNext considers eligible warehouses with spare capacity for the item. Lower priority numbers go first. For equal priorities, the warehouse with the most free space comes first. A receipt can split across warehouses as each fills up. Check the rule’s capacity, stock unit and current balance if goods go to an unexpected location.",
+      "mode": "v16 · reference guide",
+      "ms": 12
+    },
+    "closed": {
+      "answer": "In ERPNext v16, if two putaway rules have the same priority, the system selects the warehouse based on the order of the rules in the rule list, with the first rule in the list being processed first. This is determined by the \"Rule Order\" field in the Putaway Rule.  \nExample: If Rule A (Warehouse A) is listed before Rule B (Warehouse B) in the Putaway Rule list, the system assigns goods to Warehouse A first,",
+      "source": null,
+      "finish": "length",
+      "ms": 6941
+    },
+    "grounded": {
+      "answer": "If two putaway rules have the same priority, the system selects the warehouse with the most free space first. For example, if Warehouse A has 100 units of free space and Warehouse B has 50 units, Warehouse A is chosen.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/doctype/putaway_rule/putaway_rule.py#L326",
+      "finish": "stop",
+      "ms": 4857
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "Can the parent of a Product Bundle be a stock item? What holds the inventory?",
+    "r4": {
+      "answer": "Create an Item with a code, group and default unit. Set the stock and tracking options before using it.",
+      "mode": "64M · local answer",
+      "ms": 930
+    },
+    "r5": {
+      "answer": "Use a non-stock parent Item with Maintain Stock cleared. The parent sets the selling price. Add the physical components and quantities to the Product Bundle, then check the Packed Items rows and warehouses before delivery. Inventory moves for the stock components when you post the stock transaction. To hold the assembled product itself in stock, review a BOM and assembly process instead.",
+      "mode": "v16 · reference guide",
+      "ms": 10
+    },
+    "closed": {
+      "answer": "Yes, the parent of a Product Bundle can be a stock item. The inventory is held by the individual items within the bundle, managed through the \"Stock Item\" and \"Stock Ledger Entry\" functions. For example, if a Product Bundle has a parent stock item (like a \"Laptop Kit\"), the actual inventory is tracked in the child items (e.g., \"CPU\", \"RAM\", \"Hard Drive\") via Stock Ledger Entries.",
+      "source": null,
+      "finish": "stop",
+      "ms": 7119
+    },
+    "grounded": {
+      "answer": "No, the parent of a Product Bundle cannot be a stock item. The parent must be a non-stock parent item with \"Maintain Stock\" cleared. Inventory is held by the individual physical components in the Product Bundle, not by the parent. For example, if a Product Bundle contains two units of a component, the component's stock is managed separately, and inventory moves only when the transaction is posted.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/selling/doctype/product_bundle/product_bundle.py#L79",
+      "finish": "stop",
+      "ms": 7010
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "Why is projected quantity lower than actual in a Bin? Name at least two deductions.",
+    "r4": {
+      "answer": "Configure the naming method or series for the DocType. Test the pattern and counter on a sample document.",
+      "mode": "64M · local answer",
+      "ms": 663
+    },
+    "r5": {
+      "answer": "Start with actual stock. Add ordered, requested (indented) and planned quantities. Subtract reservations for sales, production, subcontracting and production plans. These commitments can bring the projected balance below the physical count. Check one item and warehouse at a time. For example, 60 on hand plus 10 incoming minus 25 reserved gives 45 projected.",
+      "mode": "v16 · reference guide",
+      "ms": 27
+    },
+    "closed": {
+      "answer": "Projected quantity in a Bin is lower than actual because of deductions such as **reserved quantity** and **stock reserved for delivery**.  \nFor example, if a sales order reserves 10 units from a bin, the projected quantity decreases by 10 units due to the \"stock reserved for delivery\" deduction.",
+      "source": null,
+      "finish": "stop",
+      "ms": 4640
+    },
+    "grounded": {
+      "answer": "Projected quantity is lower than actual in a Bin because reservations are subtracted from the actual stock. Two deductions are reservations for sales and reservations for production plans. For example, 60 on hand plus 10 incoming minus 25 reserved gives 45 projected.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/doctype/bin/bin.py#L100",
+      "finish": "stop",
+      "ms": 5761
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "How do we reserve available stock for a Sales Order without delivering it?",
+    "r4": {
+      "answer": "Use Quick Stock Balance to check an item in a warehouse. If the number looks wrong, open the Stock Ledger and trace the receipts and issues behind it.\nCheck one itemOpen Quick Stock Balance using the search bar. Choose the item, warehouse and date to see its recorded quantity and value.Quick Stock Balance\nExplain a changeOpen Stock Ledger for the same item and warehouse. Set the date range and inspect the incoming, outgoing and balance quantities.Stock Ledger\nCheck commitmentsIf you need to promise delivery, check reservations and commitments as well as the physical quantity.Stock Reservation\nInvestigate differencesIf the shelf count disagrees with the system, check the source vouchers and count cutoff before considering an adjustment.Stock Reconciliation\nI can show you where to look. This chat has no connection to your company data.",
+      "mode": "64M summary · guided steps",
+      "ms": 936
+    },
+    "r5": {
+      "answer": "Enable stock reservation in Stock Settings. Mark Reserve Stock on the relevant Sales Order lines and submit the order. For manual reservation choose Stock Reservation → Reserve, confirm the warehouse and quantity, then review the Stock Reservation Entry. If automatic reservation is active, check existing entries first. A reservation holds units for the customer. They stay in the warehouse until a delivery posts.",
+      "mode": "v16 · reference guide",
+      "ms": 7
+    },
+    "closed": {
+      "answer": "In ERPNext v16, you reserve available stock for a Sales Order using the **\"Reserve Stock\"** function in the **Sales Order** document. When you create or update a Sales Order, select the **\"Reserve Stock\"** button, and it will automatically reserve the available stock for the selected items without creating a delivery.  \n\nExample: In a Sales Order, go to the \"Items\" tab, select an item, and click \"Reserve Stock",
+      "source": null,
+      "finish": "length",
+      "ms": 6935
+    },
+    "grounded": {
+      "answer": "To reserve available stock for a Sales Order without delivering it, enable stock reservation in Stock Settings, mark \"Reserve Stock\" on the Sales Order lines, and submit the order. This creates a stock reservation entry that holds the units in the warehouse until delivery is posted. Example: After marking \"Reserve Stock\" on a Sales Order line and submitting it, the system reserves the specified quantity from the selected warehouse.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/doctype/stock_reservation_entry/stock_reservation_entry.py#L95",
+      "finish": "stop",
+      "ms": 7723
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "Which option sends goods to a transit warehouse and how do I finish the transfer when the truck arrives?",
+    "r4": {
+      "answer": "A Material Transfer moves stock from one warehouse to another. Check the Stock Ledger for both locations so you can confirm that the same quantity left one and entered the other.\nCheck the starting quantitiesUse Quick Stock Balance for both warehouses on the intended posting date. Confirm the item and stock unit.Quick Stock Balance\nMake the transferOpen Stock Entry and choose Material Transfer. Add the item and quantity, then set different source and target warehouses.Stock Entry\nConfirm trackingFor tracked items verify the serial or batch assignments and total quantity. Review the posting time and submit once.Serial and Batch Bundle\nVerify both sidesFilter Stock Ledger by item and voucher. The outgoing and incoming quantities should match for a completed direct transfer.Stock Ledger\nIf the goods are still travelling, check your transit workflow before recording receipt at the destination.",
+      "mode": "64M summary · guided steps",
+      "ms": 1166
+    },
+    "r5": {
+      "answer": "Create an outward Material Transfer Stock Entry and enable Add to Transit. Use a transit warehouse as the target, check quantities and submit. At receipt, create an inward Material Transfer linked to the original via Stock Entry (Outward GIT). Verify the actual receiving warehouse and quantities before submitting. The second entry moves those units out of transit.",
+      "mode": "v16 · reference guide",
+      "ms": 28
+    },
+    "closed": {
+      "answer": "In ERPNext v16, the **\"Transfer\"** option under **Stock Transactions** sends goods to a transit warehouse. When the truck arrives, you finish the transfer by creating a **Stock Entry** with the **\"Receive\"** type and selecting the **\"Transit Warehouse\"** as the source, then marking the transfer as complete. Example: Create a stock entry to move items from \"Transit Warehouse\" to \"Main Warehouse\" to finalize the transfer.",
+      "source": null,
+      "finish": "length",
+      "ms": 7402
+    },
+    "grounded": {
+      "answer": "The \"Add to Transit\" option sends goods to a transit warehouse. When the truck arrives, create an inward Material Transfer Stock Entry linked to the original outward transfer, verify the receiving warehouse and quantities, and submit to move the goods out of transit.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/doctype/stock_entry/stock_entry.json#L123",
+      "finish": "stop",
+      "ms": 4795
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "Which master lets us track red and blue shirts separately under one design? Explain the template and attributes.",
+    "r4": {
+      "answer": "Create an Item with a code, group and default unit. Set the stock and tracking options before using it.",
+      "mode": "64M · local answer",
+      "ms": 768
+    },
+    "r5": {
+      "answer": "Create an Item template with Has Variants enabled. Set Variant Based On to Item Attribute and add attributes such as Colour or Size. Generate an Item Variant for each combination you sell. Use the specific variant codes in receipts and sales so each colour has its own balance. The template holds the shared definition.",
+      "mode": "v16 · reference guide",
+      "ms": 12
+    },
+    "closed": {
+      "answer": "The **Item Master** lets us track red and blue shirts separately under one design.  \nThe **Item Code** distinguishes each variant (e.g., \"Red Shirt\", \"Blue Shirt\"), while **Attributes** (like Color) define the variation.  \nExample: In the Item Master, \"Shirt\" is the item, with attributes \"Color: Red\" and \"Color: Blue\" under the same design.",
+      "source": null,
+      "finish": "stop",
+      "ms": 6250
+    },
+    "grounded": {
+      "answer": "The Item Template with Has Variants enabled lets us track red and blue shirts separately under one design. By setting Variant Based On to Item Attribute and adding attributes like Colour, each colour becomes a distinct variant. For example, an Item Template for \"Shirt\" with attribute Colour (Red, Blue) generates variants \"Shirt-Red\" and \"Shirt-Blue\", allowing separate tracking in sales and inventory.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/doctype/item/item.json",
+      "finish": "stop",
+      "ms": 7107
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "Can I spread freight by value instead of quantity in a Landed Cost Voucher? Which basis should I select?",
+    "r4": {
+      "answer": "Use a Landed Cost Voucher to distribute extra charges across received items by quantity or value.",
+      "mode": "64M · local answer",
+      "ms": 874
+    },
+    "r5": {
+      "answer": "In the Landed Cost Voucher, set Distribute Charges Based On to Amount to allocate by line value. Qty weights the split by units. Distribute Manually lets you specify the allocation. For two eligible lines worth 300 and 100, an extra 40 splits into 30 and 10 by amount. Review the resulting item charges before submitting.",
+      "mode": "v16 · reference guide",
+      "ms": 24
+    },
+    "closed": {
+      "answer": "Yes, in a Landed Cost Voucher, you can spread freight by value instead of quantity. Select the \"By Value\" basis under the \"Freight Basis\" field to apply freight costs based on the value of the items rather than their quantity.  \nExample: If a shipment has a total value of ₹10,000 and freight is ₹500, selecting \"By Value\" will allocate the freight cost proportionally to each item based on its value",
+      "source": null,
+      "finish": "length",
+      "ms": 7128
+    },
+    "grounded": {
+      "answer": "Yes, you can spread freight by value instead of quantity in a Landed Cost Voucher. Select \"Distribute Charges Based On: Amount\" to allocate charges by line value. For example, with two lines worth 300 and 100, a 40 extra charge splits into 30 and 10 based on amount.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/stock/doctype/landed_cost_voucher/landed_cost_voucher.json#L107",
+      "finish": "stop",
+      "ms": 6400
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "Where do I define the split for instalments on the payment terms template? What must the portions sum to?",
+    "r4": {
+      "answer": "The local index has a link to “Payment Terms Template” only. Open the manual for the full procedure.",
+      "mode": "Reference",
+      "ms": 17
+    },
+    "r5": {
+      "answer": "Add one row per instalment in the Payment Terms Template. Set Invoice Portion as the percentage due on that row and choose its due-date rule. Together the portions must equal 100%. For example, set 30% immediately and 70% after 30 days. Apply the template and check the generated payment schedule on the invoice.",
+      "mode": "v16 · reference guide",
+      "ms": 19
+    },
+    "closed": {
+      "answer": "In Frappe v16, you define installment splits under the **Payment Terms Template** in the **\"Installment\"** section. The portions must sum to **100%**.  \nExample: If you set 30%, 40%, and 30% for three installments, the total is 100%.",
+      "source": null,
+      "finish": "stop",
+      "ms": 5634
+    },
+    "grounded": {
+      "answer": "You define the split for instalments in the \"Invoice Portion\" field of each row in the Payment Terms Template. The portions must sum to 100%. For example, set 30% immediately and 70% after 30 days.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/accounts/doctype/payment_terms_template/payment_terms_template.py#L33",
+      "finish": "stop",
+      "ms": 5001
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "What does a blanket order control, and which later orders can refer to it?",
+    "r4": {
+      "answer": "The local index has a link to “Blanket Order” only. Open the manual for the full procedure.",
+      "mode": "Reference",
+      "ms": 19
+    },
+    "r5": {
+      "answer": "A Blanket Order sets the party, validity period, agreed quantity and rate per item. Use a selling agreement for a Quotation or Sales Order and a purchasing agreement for a Purchase Order. As linked orders are submitted, compare ordered quantities with the commitment before each release. Check the warehouse and delivery date on each order separately.",
+      "mode": "v16 · reference guide",
+      "ms": 52
+    },
+    "closed": {
+      "answer": "A blanket order controls the default price, quantity, and delivery schedule for future orders, and later purchase orders can refer to it. For example, a blanket order for \"Widget A\" at ₹100/unit can be used by a subsequent purchase order to automatically set the unit price and quantity.",
+      "source": null,
+      "finish": "stop",
+      "ms": 4396
+    },
+    "grounded": {
+      "answer": "A blanket order controls the party, validity period, agreed quantity, and rate per item. Later sales orders or purchase orders can refer to it, with the system comparing ordered quantities against the commitment before each release. For example, a purchase order can reference a blanket order to ensure the ordered quantity does not exceed the agreed commitment.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/manufacturing/doctype/blanket_order/blanket_order.py",
+      "finish": "stop",
+      "ms": 5667
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "How can I create the same Sales Invoice every month automatically? Which schedule stores the frequency?",
+    "r4": {
+      "answer": "Make a Sales Invoice from the order or delivery. Only update stock if the invoice itself issues the goods.",
+      "mode": "64M · local answer",
+      "ms": 802
+    },
+    "r5": {
+      "answer": "Use Auto Repeat for a recurring Sales Invoice. Choose the reference DocType and source document, set Frequency to Monthly and select the start date and repeat day. Review the next scheduled date. Leave automatic submission off while testing, then check the first generated invoice for dates, amounts and taxes.",
+      "mode": "v16 · reference guide",
+      "ms": 10
+    },
+    "closed": {
+      "answer": "To create the same Sales Invoice every month automatically, use the **\"Run Report\"** schedule with the **\"Sales Invoice\"** document type and set the frequency to **\"Monthly\"**. The schedule is stored in the **\"Scheduled Jobs\"** doctype, where the frequency is defined in the **\"Frequency\"** field.  \nExample: Set a schedule for \"Monthly\" with the \"Sales Invoice\" document type to auto-generate a monthly invoice on the",
+      "source": null,
+      "finish": "length",
+      "ms": 6986
+    },
+    "grounded": {
+      "answer": "To create the same Sales Invoice every month automatically, use the Auto Repeat feature in the Sales Invoice document. The schedule that stores the frequency is the \"Repeat Frequency\" field in the Auto Repeat section. For example, set the source document to \"Sales Invoice,\" select \"Monthly\" as the frequency, and set the start date and repeat day (e.g., 1st of each month).",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/automation/doctype/auto_repeat/auto_repeat.json#L90",
+      "finish": "stop",
+      "ms": 7246
+    }
+  },
+  {
+    "product": "ERPNext",
+    "question": "What is the field type and link target of Sales Order Item's delivery against blanket order field blanket_order?",
+    "r4": {
+      "answer": "The field blanket_order has type Link. It links to Blanket Order.",
+      "mode": "64M · local answer",
+      "ms": 672
+    },
+    "r5": {
+      "answer": "The field blanket_order has type Link. It links to Blanket Order.",
+      "mode": "64M · local answer",
+      "ms": 713
+    },
+    "closed": {
+      "answer": "Field type: Link  \nLink target: Sales Order  \nExample: In a Sales Order Item, the \"Delivery Against Blanket Order\" field links to a Sales Order, allowing you to select a specific Sales Order from the list of existing ones.",
+      "source": null,
+      "finish": "stop",
+      "ms": 3617
+    },
+    "grounded": {
+      "answer": "The field type is Link and the link target is Blanket Order.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/selling/doctype/sales_order_item/sales_order_item.json",
+      "finish": "stop",
+      "ms": 4571
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "How can I prevent duplicate background jobs with frappe.enqueue? Give both arguments.",
+    "r4": {
+      "answer": "Use frappe.enqueue to run the task in a worker. Queue it after commit if it needs newly saved data.\nfrappe.enqueue(\"my_app.tasks.build_summary\", queue=\"long\", enqueue_after_commit=True)",
+      "mode": "64M · local answer",
+      "ms": 839
+    },
+    "r5": {
+      "answer": "Pass a stable job_id and deduplicate=True to frappe.enqueue. Frappe skips another job with that ID while it is queued or running. A completed job can run again. Make the worker safe to retry and choose a distinct ID for each unit of work.\nfrappe.enqueue(\"my_app.jobs.sync_order\",\n    job_id=f\"order-{doc.name}\", deduplicate=True,\n    order=doc.name)",
+      "mode": "v16 · reference guide",
+      "ms": 13
+    },
+    "closed": {
+      "answer": "To prevent duplicate background jobs with `frappe.enqueue`, use the `job_name` and `job_id` arguments.  \n\nExample:  \n```python\nfrappe.enqueue(\n    callable=my_function,\n    job_name=\"unique_job_name\",\n    job_id=\"unique_job_id\",\n    queue=\"default\"\n)\n```  \nThe `job_name` ensures jobs with the same name are deduplicated, and `job_id` ensures a unique identifier prevents redundant processing.",
+      "source": null,
+      "finish": "stop",
+      "ms": 6862
+    },
+    "grounded": {
+      "answer": "To prevent duplicate background jobs in frappe.enqueue, use the arguments `job_id` and `deduplicate=True`.  \nExample: `frappe.enqueue(\"my_app.jobs.sync_order\", job_id=f\"order-{doc.name}\", deduplicate=True, order=doc.name)`",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/utils/background_jobs.py#L166",
+      "finish": "stop",
+      "ms": 7091
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "Which flag queues my worker only after a successful transaction commit?",
+    "r4": {
+      "answer": "Use frappe.enqueue to run the task in a worker. Queue it after commit if it needs newly saved data.\nfrappe.enqueue(\"my_app.tasks.build_summary\", queue=\"long\", enqueue_after_commit=True)",
+      "mode": "64M · local answer",
+      "ms": 720
+    },
+    "r5": {
+      "answer": "Pass enqueue_after_commit=True to frappe.enqueue. Frappe registers the enqueue operation for a successful commit, so the worker can load the saved document. Pass the document name and reload it in the worker. A full rollback discards the pending enqueue.\nfrappe.enqueue(\"my_app.jobs.sync_order\",\n    order=doc.name, enqueue_after_commit=True)",
+      "mode": "v16 · reference guide",
+      "ms": 17
+    },
+    "closed": {
+      "answer": "The `queue_after_commit` flag queues a worker only after a successful transaction commit.  \nExample: In a custom worker, setting `queue_after_commit=True` ensures the worker is queued only after the transaction commits successfully.",
+      "source": null,
+      "finish": "stop",
+      "ms": 3316
+    },
+    "grounded": {
+      "answer": "The flag is `enqueue_after_commit=True`. This ensures the worker is queued only after a successful transaction commit.  \nExample: `frappe.enqueue(\"my_app.jobs.sync_order\", order=doc.name, enqueue_after_commit=True)`",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/utils/background_jobs.py#L124",
+      "finish": "stop",
+      "ms": 5619
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "Which database method gets one setting from a Single DocType? Include a call.",
+    "r4": {
+      "answer": "Call the whitelisted Python method with frappe.call. Pass the method path and arguments and read the response message.\nconst r = await frappe.call({ method: \"my_app.api.summary\", args: { name: frm.doc.name } })\nconsole.log(r.message)",
+      "mode": "64M · local answer",
+      "ms": 665
+    },
+    "r5": {
+      "answer": "Use frappe.db.get_single_value with the Single DocType and fieldname. There is no document ID argument. For example, read the automatic reorder switch from Stock Settings in trusted server code. Check the caller’s permissions before exposing settings.\nenabled = frappe.db.get_single_value(\"Stock Settings\", \"auto_indent\")",
+      "mode": "v16 · reference guide",
+      "ms": 11
+    },
+    "closed": {
+      "answer": "The database method that gets one setting from a Single DocType is `frappe.db.get_value()`.  \nExample: `frappe.db.get_value(\"Settings\", {\"name\": \"Company Settings\"}, \"company_name\")` retrieves the company name from the Settings doctype.",
+      "source": null,
+      "finish": "stop",
+      "ms": 4052
+    },
+    "grounded": {
+      "answer": "The database method is `frappe.db.get_single_value`.  \nExample: `frappe.db.get_single_value(\"Stock Settings\", \"auto_indent\")`",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/database/database.py#L902",
+      "finish": "stop",
+      "ms": 5625
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "How can I compare a field with its previous value inside validate? I also need the old document.",
+    "r4": {
+      "answer": "Use frappe.db.get_value to read a field by document name or filters.\nfrappe.db.get_value(\"Item\", item_code, \"item_name\")",
+      "mode": "64M · local answer",
+      "ms": 796
+    },
+    "r5": {
+      "answer": "Inside validate, call self.get_doc_before_save() for the previous document and self.has_value_changed(fieldname) for the comparison. Guard the previous document first. On a new record there may be no earlier version and has_value_changed can return True.\ndef validate(self):\n    old = self.get_doc_before_save()\n    if old and self.has_value_changed(\"status\"):\n        previous_status = old.status",
+      "mode": "v16 · reference guide",
+      "ms": 20
+    },
+    "closed": {
+      "answer": "In Frappe v16, you can compare a field with its previous value inside the `validate` method using `doc.get_field(\"field_name\").old` (for the old value) and access the old document via `doc.get(\"old\")` or `frappe.get_doc(doc.name)` if using `on_update`. However, **the `old` value is not directly available in `validate`** — it's only available in `on_update` or `",
+      "source": null,
+      "finish": "length",
+      "ms": 6983
+    },
+    "grounded": {
+      "answer": "To compare a field with its previous value inside `validate`, use `self.has_value_changed(fieldname)` and `self.get_doc_before_save()` to access the old document.  \nExample: `old = self.get_doc_before_save()` and `if old and self.has_value_changed(\"status\"): previous_status = old.status`.",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/model/document.py#L951",
+      "finish": "stop",
+      "ms": 6582
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "What shape does frappe.db.bulk_update expect and how do I control the batch size?",
+    "r4": {
+      "answer": "frappe.db.set_value skips normal controller validation. Use the document save method when business rules must run.",
+      "mode": "64M · local answer",
+      "ms": 840
+    },
+    "r5": {
+      "answer": "frappe.db.bulk_update takes a DocType and a dictionary keyed by document name. Each value is a mapping of field names to new values. Use chunk_size to set documents per batch (default 100). This direct update bypasses normal document validation. Check authorization and prefer doc.save() when controller events matter.\nchanges = {\"TASK-001\": {\"priority\": \"High\"},\n           \"TASK-002\": {\"priority\": \"Medium\"}}\nfrappe.db.bulk_update(\"Task\", changes, chunk_size=50)",
+      "mode": "v16 · reference guide",
+      "ms": 33
+    },
+    "closed": {
+      "answer": "Frappe.db.bulk_update expects a list of tuples, where each tuple contains `(doc_name, field_name, value)`. To control batch size, use the `batch_size` parameter, which defaults to 1000. Example: `frappe.db.bulk_update([(\"Item\", \"stock_qty\", 100)], batch_size=500)`.",
+      "source": null,
+      "finish": "stop",
+      "ms": 5729
+    },
+    "grounded": {
+      "answer": "frappe.db.bulk_update expects a dictionary where the keys are document names (like \"TASK-001\") and values are dictionaries mapping field names to new values. The batch size is controlled using the `chunk_size` parameter, which sets the number of documents processed per batch (default is 100).  \nExample: `frappe.db.bulk_update(\"Task\", {\"TASK-001\": {\"priority\": \"High\"}}, chunk_size=50)`",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/database/database.py#L1025",
+      "finish": "length",
+      "ms": 8881
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "How can I use a named savepoint and roll back only to that point in Python?",
+    "r4": {
+      "answer": "Use frappe.get_doc with the DocType and document name. It includes child rows. Check read permission before returning data.\ndoc = frappe.get_doc(\"Sales Order\", order_name)\ndoc.check_permission(\"read\")",
+      "mode": "64M · local answer",
+      "ms": 703
+    },
+    "r5": {
+      "answer": "Create a named savepoint before the optional work. In the exception handler call frappe.db.rollback with the keyword save_point and the same fixed name. Earlier database changes remain in the open transaction. A partial rollback cannot undo external side effects such as a sent email.\nfrappe.db.savepoint(\"optional_row\")\ntry:\n    process_optional_row()\nexcept frappe.ValidationError:\n    frappe.db.rollback(save_point=\"optional_row\")",
+      "mode": "v16 · reference guide",
+      "ms": 11
+    },
+    "closed": {
+      "answer": "In Frappe and ERPNext v16, there is no built-in Python `named savepoint` or rollback functionality like in databases such as PostgreSQL. The `frappe.db` does not support named savepoints or rollback to a named point. You can only use `frappe.db.rollback()` to roll back the entire transaction, not to a specific named savepoint.\n\nExample:  \n```python\nfrappe.db.commit()  # Commit transaction  \nfrappe.db.rollback()",
+      "source": null,
+      "finish": "length",
+      "ms": 7066
+    },
+    "grounded": {
+      "answer": "Use `frappe.db.savepoint(\"name\")` to create a named savepoint, then in an exception handler use `frappe.db.rollback(save_point=\"name\")` to roll back only to that point. Example:  \n```python  \nfrappe.db.savepoint(\"optional_row\")  \ntry:  \n    process_optional_row()  \nexcept frappe.ValidationError:  \n    frappe.db.rollback(save_point=\"optional_row\")  \n```",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/database/database.py#L1266",
+      "finish": "stop",
+      "ms": 7682
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "How do I read a frequently reused document through Frappe's cache instead of get_doc?",
+    "r4": {
+      "answer": "Use frappe.get_doc with the DocType and document name. It includes child rows. Check read permission before returning data.\ndoc = frappe.get_doc(\"Sales Order\", order_name)\ndoc.check_permission(\"read\")",
+      "mode": "64M · local answer",
+      "ms": 697
+    },
+    "r5": {
+      "answer": "Use frappe.get_cached_doc(doctype, name) for repeated reads. It checks the document cache before loading from the database. Treat the result as a read and check the caller’s access before showing it. Prefer a fresh read when you need a current value after external changes.\ncompany = frappe.get_cached_doc(\"Company\", company_name)\ncompany.check_permission(\"read\")",
+      "mode": "v16 · reference guide",
+      "ms": 20
+    },
+    "closed": {
+      "answer": "Use `frappe.cache().get_value()` to read a frequently reused document from Frappe's cache instead of `get_doc`. For example:  \n`doc = frappe.cache().get_value(\"MyDocumentType\", \"docname\")`  \nif the document is cached under a key like `\"MyDocumentType:docname\"`.  \n\nNote: `get_doc()` does not use caching; caching is handled via `frappe.cache()`.",
+      "source": null,
+      "finish": "stop",
+      "ms": 6735
+    },
+    "grounded": {
+      "answer": "Use `frappe.get_cached_doc(\"DOCTYPE\", \"name\")` to read a frequently reused document from Frappe's cache instead of `get_doc`. For example: `company = frappe.get_cached_doc(\"Company\", \"ABC Company\")`. This checks the document cache before loading from the database and ensures access permissions are verified.",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/model/document.py#L4110",
+      "finish": "stop",
+      "ms": 6383
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "Which callback should I register for an external effect only after my database transaction is committed?",
+    "r4": {
+      "answer": "I couldn’t find a close match in the v16 reference. Please include a document name, workflow or function. For example, try “Sales Invoice due_date”.",
+      "mode": "Reference",
+      "ms": 8
+    },
+    "r5": {
+      "answer": "Register a callable with frappe.db.after_commit.add. Pass the function itself so it runs after a successful commit. A full rollback clears pending commit callbacks. If the work is slow, enqueue it with enqueue_after_commit=True. An external failure after commit cannot roll back the saved document.\nfrappe.db.after_commit.add(lambda: notify_partner(doc.name))",
+      "mode": "v16 · reference guide",
+      "ms": 12
+    },
+    "closed": {
+      "answer": "Register a `on_commit` callback for an external effect only after the database transaction is committed.  \nExample: In a custom doctype, use `on_commit` to send a notification to an external service after the transaction is committed.",
+      "source": null,
+      "finish": "stop",
+      "ms": 3736
+    },
+    "grounded": {
+      "answer": "Register a callback using frappe.db.after_commit.add. Example: frappe.db.after_commit.add(lambda: notify_partner(doc.name)) to execute an external effect only after the database transaction is committed.",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/database/database.py#L1250",
+      "finish": "stop",
+      "ms": 3972
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "How do I fetch just a flat array of customer names with frappe.get_list?",
+    "r4": {
+      "answer": "Use frappe.get_list for a filtered list that respects user permissions. The get_all variant skips normal record permission filtering.\nfrappe.get_list(\"Sales Order\", filters={\"docstatus\": 1}, fields=[\"name\", \"customer\"], page_length=20)",
+      "mode": "64M · local answer",
+      "ms": 832
+    },
+    "r5": {
+      "answer": "Use pluck with frappe.get_list to return the values of one field as a flat list. For document IDs, use name. For customer display names, use customer_name. The query applies user permissions. Use pagination for more rows.\nids = frappe.get_list(\"Customer\", pluck=\"name\", page_length=50)\nlabels = frappe.get_list(\"Customer\", pluck=\"customer_name\", page_length=50)",
+      "mode": "v16 · reference guide",
+      "ms": 24
+    },
+    "closed": {
+      "answer": "Use `frappe.get_list` with `fields=[\"name\"]` and `limit_page_size=0` to fetch a flat array of customer names.  \nExample: `frappe.get_list(\"Customer\", fields=[\"name\"], limit_page_size=0)` returns a list like `[\"ABC Ltd\", \"XYZ Corp\"]`.",
+      "source": null,
+      "finish": "stop",
+      "ms": 4949
+    },
+    "grounded": {
+      "answer": "Use `frappe.get_list(\"Customer\", pluck=\"customer_name\", page_length=50)` to fetch a flat array of customer names.  \nExample: `labels = frappe.get_list(\"Customer\", pluck=\"customer_name\", page_length=50)` returns a list of customer display names.",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/model/qb_query.py#L91",
+      "finish": "stop",
+      "ms": 5888
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "Which Frappe helper gives me the Desk URL for one existing document?",
+    "r4": {
+      "answer": "The local index has a link to “Desk” only. Open the manual for the full procedure.",
+      "mode": "Reference",
+      "ms": 8
+    },
+    "r5": {
+      "answer": "Use get_url_to_form with a DocType and document name. It builds an absolute Desk URL and quotes the name. The recipient still needs permission to view the document.\nfrom frappe.utils.data import get_url_to_form\nurl = get_url_to_form(\"Sales Invoice\", invoice.name)",
+      "mode": "v16 · reference guide",
+      "ms": 12
+    },
+    "closed": {
+      "answer": "The `frappe.utils.get_url` helper function provides the Desk URL for an existing document.  \nExample: `frappe.utils.get_url(\"desk\")` returns the base Desk URL, e.g., `http://localhost:8000/app`.",
+      "source": null,
+      "finish": "stop",
+      "ms": 3968
+    },
+    "grounded": {
+      "answer": "The Frappe helper function `get_url_to_form` gives you the Desk URL for one existing document.  \nExample: `get_url_to_form(\"Sales Invoice\", invoice.name)` builds a Desk URL for a specific Sales Invoice document.",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/utils/data.py#L2141",
+      "finish": "stop",
+      "ms": 4915
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "Which method refreshes my in-memory Document from the database after another process changed it?",
+    "r4": {
+      "answer": "Use frm.add_custom_button in the refresh handler. Check the document state before showing the button.\nfrappe.ui.form.on(\"Sales Invoice\", {\n  refresh(frm) {\n    if (!frm.is_new()) frm.add_custom_button(__(\"Show ID\"), () => frappe.msgprint(frm.doc.name))\n  }\n})",
+      "mode": "64M · local answer",
+      "ms": 752
+    },
+    "r5": {
+      "answer": "Call doc.reload() to reload the existing Python Document from the database. This replaces in-memory values. Save or set aside any unsaved changes first. Check the transaction’s visibility if a change made by another worker still does not appear.\ndoc.reload()\nstatus = doc.status",
+      "mode": "v16 · reference guide",
+      "ms": 29
+    },
+    "closed": {
+      "answer": "The method that refreshes an in-memory Document from the database after another process changed it is `refresh()`.  \nExample: `doc.refresh()` reloads the document's data from the database, ensuring the in-memory state is up to date.",
+      "source": null,
+      "finish": "stop",
+      "ms": 3643
+    },
+    "grounded": {
+      "answer": "The method that refreshes the in-memory Document from the database after another process changed it is `doc.reload()`.",
+      "source": "https://github.com/frappe/frappe/blob/1e59ebb8121933131de8bea83d58e8e6c80ac43b/frappe/model/document.py#L640",
+      "finish": "stop",
+      "ms": 3234
+    }
+  },
+  {
+    "product": "Frappe",
+    "question": "How do I read a child table Link field's target on Sales Invoice Item? Give item_code type and target.",
+    "r4": {
+      "answer": "The field item_code has type Link. It links to Item.",
+      "mode": "64M · local answer",
+      "ms": 481
+    },
+    "r5": {
+      "answer": "The field item_code has type Link. It links to Item.",
+      "mode": "64M · local answer",
+      "ms": 491
+    },
+    "closed": {
+      "answer": "In Sales Invoice Item, the child table Link field's target is read using the `item_code` field, which references the target document (e.g., a Stock Item or Product). To access the target, use `frappe.get_doc(\"Sales Invoice Item\", \"item_code\").item_code`.  \nExample: `frappe.get_doc(\"Sales Invoice Item\", \"SIIT-0001\").item_code` returns the linked item code.",
+      "source": null,
+      "finish": "stop",
+      "ms": 6636
+    },
+    "grounded": {
+      "answer": "The type of the Link field is \"Link\" and it targets the \"Item\" doctype. For example, in the Sales Invoice Item child table, the `item_code` field links to the `Item` doctype.",
+      "source": "https://github.com/frappe/erpnext/blob/d22758970c61af330a666f1e2720eb8ed78750c4/erpnext/accounts/doctype/sales_invoice_item/sales_invoice_item.json",
+      "finish": "stop",
+      "ms": 4748
+    }
+  }
+]

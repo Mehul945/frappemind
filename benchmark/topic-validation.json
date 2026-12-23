@@ -1,0 +1,14 @@
+[
+ ["What makes an item qualify for automatic reordering at a warehouse?", "reorder"],
+ ["In which sequence do eligible putaway locations get filled?", "putaway"],
+ ["What inventory changes if I deliver products together at a single selling price?", "bundle"],
+ ["Can we keep a customer's units aside in the warehouse until next week?", "reserve"],
+ ["When moving stock to another branch can I show goods in transit until it arrives?", "transit"],
+ ["Would Auto Repeat work for a recurring sales bill?", "repeat"],
+ ["Can queued jobs with the same job ID be deduplicated?", "duplicateJob"],
+ ["My background worker tries to read a record too early, before the transaction commits. How to delay it?", "commitJob"],
+ ["How can I roll back to a savepoint without cancelling the whole batch?", "savepoint"],
+ ["How do I know whether a field changed while saving a document?", "changed"],
+ ["Can get_list return one column rather than dictionaries?", "pluck"],
+ ["Will frappe.db.set_value run my validate handler?", "direct"]
+]

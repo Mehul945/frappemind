@@ -21,8 +21,21 @@ w.SVGElement.prototype.getComputedTextLength = function () {
   return this.getBBox().width;
 };
 w.eval(
-  ["retrieve", "dialogue", "workflows", "cases"].map(read).join("\n") +
-    "\nwindow.lib={guide,lessons,graphPaths,mermaidText,planTurn,verifiedSummary}",
+  [
+    "retrieve",
+    "dialogue",
+    "workflows",
+    "cases",
+    "versions",
+    "schema-erpnext",
+    "schema-frappe",
+    "python-api",
+    "notes",
+    "knowledge",
+  ]
+    .map(read)
+    .join("\n") +
+    "\nwindow.lib={guide,lessons,graphPaths,mermaidText,planTurn:v16.route,verifiedSummary,notes:v16.notes}",
 );
 const { lessons, guide, graphPaths, mermaidText, planTurn } = w.lib;
 require("node:vm").runInContext(
@@ -61,6 +74,7 @@ w.mermaid.initialize({
     for (const rel of l.next) if (!lessons[rel]) errors.push([key, rel]);
   }
   for (const id of Object.keys(graphPaths)) await test({ docId: id });
+  for (const note of w.lib.notes) if (note.chart) await test(note);
   let generated = 0;
   const unique = new Set();
   for (const conversation of require("./review.json")) {

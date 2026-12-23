@@ -9,6 +9,8 @@ vm.runInContext(
     js("dialogue") +
     "\n" +
     js("workflows") +
+    "\n" +
+    js("cases") +
     "\nthis.fn={planTurn,basicPlan,lessons,getDoc,mermaidText}",
   ctx,
 );

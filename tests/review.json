@@ -1,0 +1,72 @@
+[
+  [
+    "A customer ordered 18 units at ₹750 each and I delivered 11. How many remain and what can I bill?",
+    "They paid ₹3,000 against that invoice. How much is outstanding?",
+    "Now send 3 more units. How many are left to deliver?"
+  ],
+  [
+    "How do I manage stock for a retail shop with two warehouses?",
+    "Main has 125 units and Shop has 20. Transfer 15 from Main to Shop. What is the closing quantity at each?",
+    "We then sell 4 from Shop. What are the new balances?"
+  ],
+  [
+    "Invoice ₹15,000. Customer paid ₹4,000 yesterday and paid ₹3,000 today. What is outstanding?"
+  ],
+  [
+    "We sold a service along with two spare parts. How do we invoice both and avoid double-counting the stock?"
+  ],
+  [
+    "For a sales order of 80, ship 50 now and 30 later. Draw a Mermaid chart showing both deliveries and a single invoice."
+  ],
+  [
+    "A customer wants to return 3 out of 12 delivered units. They were invoiced but have not paid. What do I do?"
+  ],
+  [
+    "We received only 32 out of 40 ordered units, of which 2 are damaged. How do I enter the Purchase Receipt?"
+  ],
+  [
+    "How do I filter the item_code Link field in Sales Order Item to show enabled stock items only? Write the Frappe client script."
+  ],
+  [
+    "Compare frappe.db.get_list and frappe.db.get_all in v16. Which one applies user permissions?"
+  ],
+  [
+    "What is the data type of customer on Sales Invoice?",
+    "Which DocType does it link to?"
+  ],
+  [
+    "Draw a Mermaid flowchart for purchase orders above ₹50,000 that require two approvals. Lower amounts need one approval."
+  ],
+  [
+    "Explain the selling cycle in ERPNext, briefly.",
+    "Why would I need a Delivery Note if the Sales Invoice has Update Stock?"
+  ],
+  [
+    "A customer ordered 18 units at ₹750 each and I delivered 11. How many remain and what can I bill?"
+  ],
+  [
+    "A customer ordered 18 units at ₹750 each and I delivered 11, how many remain and what can I bill?"
+  ],
+  [
+    "A customer ordered 18 units at ₹750 each and I delivered 11 units. How many remain and what can I bill?",
+    "They paid ₹3,000 against that invoice. How much is outstanding?"
+  ],
+  [
+    "Invoice ₹15,000 and customer paid ₹4,000 and then paid ₹3,000, how much is outstanding?"
+  ],
+  [
+    "Invoice ₹15,000 and customer paid ₹7,000, how much is outstanding?"
+  ],
+  [
+    "Invoice ₹15,000 and customer paid ₹7,000. How much is outstanding?"
+  ],
+  [
+    "We started with 100 units, received 10 units and received 15 more. Then sold 5 units. How many are left?"
+  ],
+  [
+    "Invoice ₹42,000 and paid ₹2,000 leaving a balance to pay. Show me a diagram."
+  ],
+  [
+    "Invoice ₹42,000 and paid ₹2,000 and ₹5,000, calculate the outstanding balance."
+  ]
+]

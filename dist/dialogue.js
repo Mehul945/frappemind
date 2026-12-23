@@ -49,13 +49,13 @@ const examples = [
   ["stock", "Manage stock", "How I manage my stock"],
   [
     "code",
-    "Filter a Link field in a child table",
-    "How do I filter a Link dropdown in a child table?",
+    "Filter stock items with a script",
+    "Write a Frappe client script to filter item_code in Sales Order Item to enabled stock items only.",
   ],
   [
     "db",
-    "Look up an invoice field",
-    "What is the field type of due_date on Sales Invoice?",
+    "Check an invoice balance",
+    "Invoice ₹15,000. Customer paid ₹4,000 yesterday and paid ₹3,000 today. What is outstanding?",
   ],
 ];
 const links = {

@@ -10,7 +10,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self'; img-src data: 'self'; base-uri 'none'; form-action 'none'"
     />
-    <title>MiniMind 64M · Frappe &amp; ERPNext</title>
+    <title>MiniMind · Revision 4 · 64M · Frappe &amp; ERPNext</title>
     <link rel="stylesheet" href="chat.css" />
   </head>
   <body>
@@ -103,6 +103,9 @@
         <div id="chats"></div>
         <div class="bottomSide">
           <button id="erase">Clear session</button>
+          <a href="revision-3.html" target="_blank" rel="noopener" class="link"
+            ><svg><use href="#external" /></svg>Open Revision 3</a
+          >
           <button id="about">
             <svg><use href="#info" /></svg>About this assistant
           </button>
@@ -140,10 +143,13 @@
               <span class="logo"
                 ><svg><use href="#mark" /></svg
               ></span>
-              MiniMind <span> / </span> Local assistant
+              MiniMind · Revision 4 <span> / </span> Local assistant
             </div>
             <h1>What are you working on?</h1>
-            <p>Explore a workflow with diagrams, try an example or look up a Frappe API.</p>
+            <p>
+              Work through an order, check stock movements or build a Frappe
+              script.
+            </p>
           </div>
           <form id="composer">
             <textarea
@@ -170,14 +176,20 @@
               </button>
             </div>
           </form>
-          <div id="loading" role="status"><span id="loadLabel">Loading MiniMind and guides…</span>
-            <progress max="64235520" value="0" id="loadBar" aria-label="Model download"></progress>
+          <div id="loading" role="status">
+            <span id="loadLabel">Loading MiniMind and guides…</span>
+            <progress
+              max="64235520"
+              value="0"
+              id="loadBar"
+              aria-label="Model download"
+            ></progress>
             <button type="button" id="retry" hidden>Retry</button>
           </div>
           <div id="examples"></div>
           <div id="caption">
-            Runs on your device. No access to live ERP records. Check the
-            sources before making changes.
+            Runs on your device without live ERP access. Check the figures and
+            sources before posting.
           </div>
         </div>
       </main>
@@ -192,6 +204,7 @@
     <script src="retrieve.js"></script>
     <script src="dialogue.js"></script>
     <script src="workflows.js"></script>
+    <script src="cases.js"></script>
     <script src="flow-ui.js"></script>
     <script src="model.js"></script>
     <script src="chat.js"></script>

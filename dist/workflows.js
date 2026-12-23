@@ -1,5 +1,5 @@
-/* Multi-document planning for ERPNext and Frappe. Only authored graph labels
-   enter Mermaid. Model output and user text are always plain text. */
+/* Multi-document planning for ERPNext and Frappe. Diagrams use authored labels
+   and numeric values. Model output and user text stay plain text. */
 const workflowInfo = {
   sales: {
     title: "Selling cycle",
@@ -1390,7 +1390,7 @@ function chooseLesson(s, previous, scope) {
   return null;
 }
 
-function planTurn(question, previous, scope = "All", force) {
+function routedTurn(question, previous, scope = "All", force) {
   const s = normalized(question),
     prevKey = previous?.lessonKey;
   const raw = () => basicPlan(question, previous, scope, force);
@@ -1579,7 +1579,7 @@ function planTurn(question, previous, scope = "All", force) {
         /\b(no|without|skip) (the )?(chart|graph|diagram|mermaid|flowchart)\b/.test(
           s,
         ),
-      scenario: scenarioFor(key, question, previous),
+      scenario: null,
       options: [],
     };
   }
@@ -1650,177 +1650,6 @@ function planTurn(question, previous, scope = "All", force) {
   return plan;
 }
 
-function scenarioFor(key, question, previous) {
-  if (
-    /[%]|\b(?:percent|dozen|lakh|crore|million|thousand|discount|including tax)\b/i.test(
-      question,
-    ) ||
-    /\d\s*[kKmM]\b/.test(question)
-  )
-    return null;
-  const q = question
-    .toLowerCase()
-    .replace(/(\d),(?=\d)/g, "$1")
-    .replace(/₹|\$|£/g, " ")
-    .replace(/\b(inr|rs\.?|rupees|usd)\b/g, " ")
-    .replace(/\s+/g, " ");
-  const value = (re) => {
-    const m = q.match(re);
-    if (!m) return null;
-    const n = Number(m[1]);
-    return Number.isFinite(n) && n >= 0 && n <= 100000000 ? n : null;
-  };
-  const fmt = (n) =>
-    Number(n.toFixed(2)).toLocaleString("en-IN", { maximumFractionDigits: 2 });
-  const money =
-    question.includes("₹") || /\binr\b|rupees|\brs\b/i.test(question)
-      ? "₹"
-      : question.includes("$")
-        ? "$"
-        : question.includes("£")
-          ? "£"
-          : "";
-  const amount = (n) => money + fmt(n);
-  const field = (name) =>
-    value(
-      new RegExp(
-        "\\b(?:" +
-          name +
-          ")\\b(?: (?:is|was|of|with|only|for|me|another|around|now|to|at|just|the|quantity|qty|amount|shows|have|had|has|received|ordered|balance|stock|total|units|about|currently|:|=))* *[=:]? *(\\d{1,8}(?:\\.\\d{1,2})?)(?![\\d.%])",
-      ),
-    );
-  const quantity = (name) =>
-    value(
-      new RegExp(
-        "(\\d{1,7}(?:\\.\\d{1,2})?) (?:units? |items? |pieces? |pcs |boxes |nos )?(?:" +
-          name +
-          ")\\b",
-      ),
-    );
-  const n =
-    field("order|ordered|customer orders|sales order") ??
-    quantity("ordered") ??
-    value(
-      /\b(?:ship|deliver|delivered|shipped) (?:only )?\d+(?:\.\d+)? (?:units? |boxes |items? )?(?:out )?of (\d+(?:\.\d+)?)/,
-    );
-  const shipped =
-    field("shipped|delivered|deliver|ship|dispatch|dispatched") ??
-    quantity("delivered|shipped");
-  if (["sales", "partial"].includes(key) && n > 0 && shipped !== null) {
-    if (shipped > n)
-      return (
-        "The shipment exceeds the stated order by " +
-        fmt(shipped - n) +
-        ". Check the order, previous deliveries and any over-delivery limits before submitting."
-      );
-    const rate =
-      field("rate|price|rate per unit") ??
-      value(/(?:at|@) *(\d+(?:\.\d{1,2})?)\s*(?:each|per|\/)/);
-    return (
-      "For your figures, " +
-      fmt(n) +
-      " ordered less " +
-      fmt(shipped) +
-      " delivered leaves " +
-      fmt(n - shipped) +
-      " to ship. " +
-      (rate
-        ? "The shipped quantity at " +
-          amount(rate) +
-          " each gives " +
-          amount(shipped * rate) +
-          " before taxes and discounts."
-        : "Bill only the delivered quantity if you invoice per shipment.")
-    );
-  }
-  const due =
-    field(
-      "invoice|invoice total|invoice value|total due|billed|outstanding|bill",
-    ) ??
-    quantity("invoice") ??
-    value(
-      /\b(?:paid|received|pays) (?:only )?\d+(?:\.\d+)? (?:out )?of (\d+(?:\.\d+)?)/,
-    );
-  const paid = field("paid|pays|received|payment") ?? quantity("paid|received");
-  if (
-    ["sales", "collections", "direct", "service"].includes(key) &&
-    due > 0 &&
-    paid !== null
-  ) {
-    return (
-      "For your figures, assuming no other adjustments, " +
-      amount(due) +
-      " billed less " +
-      amount(paid) +
-      " received " +
-      (paid > due
-        ? "leaves an excess of " +
-          amount(paid - due) +
-          ". Check the unallocated amount before applying it elsewhere."
-        : "leaves " +
-          amount(due - paid) +
-          " outstanding. Check the invoice after allocation.")
-    );
-  }
-  const actual =
-    field(
-      "counted|physically|physical count|actual count|actual|found|count",
-    ) ?? quantity("counted|physically");
-  const system =
-    field(
-      "system|erpnext|books|recorded|shows|stock ledger|system quantity|expected",
-    ) ?? quantity("in the system|recorded");
-  if (key === "counting" && actual !== null && system !== null) {
-    return (
-      "For your figures, " +
-      fmt(system) +
-      " recorded and " +
-      fmt(actual) +
-      " counted means " +
-      (actual === system
-        ? "the quantities match."
-        : "a " +
-          (actual < system ? "shortage" : "surplus") +
-          " of " +
-          fmt(Math.abs(actual - system)) +
-          ". Investigate first. If you reconcile the count, enter " +
-          fmt(actual) +
-          " as the actual quantity.")
-    );
-  }
-  if (["stock", "transfer", "balance"].includes(key)) {
-    const start = field(
-      "opening stock|opening|start|started|on hand|have|had|initial|source|starting stock",
-    );
-    const receive = field("received|purchased|bought|receive"),
-      issue = field("sold|sell|issued|consumed"),
-      move = field("transfer|transferred|moved|move");
-    if (start !== null && [receive, issue, move].some((v) => v !== null)) {
-      const total = start + (receive || 0) - (issue || 0);
-      if (total < 0 || move > start + (receive || 0))
-        return "These movements may exceed the stated available quantity. Check the starting warehouse, timing and any missing receipt before posting.";
-      return (
-        "For the quantities you entered, " +
-        fmt(start) +
-        (receive !== null ? " + " + fmt(receive) + " received" : "") +
-        (issue !== null ? " − " + fmt(issue) + " issued" : "") +
-        " = " +
-        fmt(total) +
-        " units across the locations, assuming no other opening balances or changes." +
-        (move !== null
-          ? " The transfer of " + fmt(move) + " changes the location only."
-          : "")
-      );
-    }
-  }
-  if (
-    previous?.lessonKey === key &&
-    previous.scenario &&
-    flowFollow.test(normalized(question))
-  )
-    return previous.scenario;
-  return null;
-}
 const graphPaths = {
   quote: "Customer or lead > Offer and validity > Acceptance > Sales Order",
   so: "Confirm items > Submit Sales Order > Deliver > Invoice > Payment",
@@ -1874,6 +1703,7 @@ function diagramFor(t) {
   return "";
 }
 function mermaidText(t) {
+  if (t.chart) return t.chart;
   const spec = diagramFor(t);
   if (!spec) return "";
   // The authored |text| fragments label edges. A separator precedes a node id.

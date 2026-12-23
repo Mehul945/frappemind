@@ -91,7 +91,7 @@ $("modal").onclick = (e) => {
   }
 };
 $("about").onclick = $("state").onclick = () => {
-  const box = modal("MiniMind Chat · Revision 3");
+  const box = modal("MiniMind Chat · Revision 4");
   node(
     box,
     "p",
@@ -101,7 +101,7 @@ $("about").onclick = $("state").onclick = () => {
   node(
     box,
     "p",
-    "For 22 workflows, MiniMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. Some examples use quantities from your message. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
+    "For 22 workflows, MiniMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 3 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
   );
   node(
     box,
@@ -305,6 +305,9 @@ function toText(t) {
   return [
     t.stepName,
     t.text,
+    ...(t.schemaRefs || []).map(
+      (id) => getDoc(id).title + " — " + getDoc(id).url,
+    ),
     t.stepBody !== t.text ? t.stepBody : "",
     t.diagramRequested && mermaidText(t) ? graphMarkdown(t) : "",
     t.steps && d?.answer && t.text !== d.answer ? "\n" + d.answer : "",
@@ -360,6 +363,14 @@ function finishUI(t, ui) {
     button(bar, "Copy code", () => copy(t.code), "link", "copy");
     node(ui.body, "pre", t.code);
   }
+  if (t.schemaRefs) {
+    const section = node(ui.body, "details", null, "references");
+    node(section, "summary", "Fields checked against v16");
+    for (const id of t.schemaRefs) {
+      const d = getDoc(id);
+      external(section, d.title, d.url);
+    }
+  }
   if (d?.answer && d.answer !== t.text) {
     const detail = node(ui.body, "details");
     detail.open = !!t.steps;
@@ -380,6 +391,8 @@ function finishUI(t, ui) {
     button(foot, "Try again", () => send(t.question), "link");
   const hints = node(ui.body, "div", null, "hints");
   if (t.mode === "Stopped") return;
+  if (t.memory && t.clarify)
+    button(hints, "Reset figures", () => send("Reset figures"));
   if (t.origin) {
     if (t.stepIndex + 1 < lessons[t.origin].steps.length)
       button(hints, "Next step", () =>
@@ -398,7 +411,9 @@ function finishUI(t, ui) {
   if (t.greeting)
     recipeHints(hints, ["stock", "sales", "productionapp", "integration"]);
   if (d?.kind === "Guide" && !t.field) {
-    if (!t.diagramRequested && diagramFor(t))
+    if (!t.diagramRequested && t.chart)
+      button(hints, "Show diagram", () => send("Show diagram for this"));
+    if (!t.diagramRequested && !t.chart && diagramFor(t))
       button(hints, "Show diagram", () =>
         send("Show a diagram for " + d.title, d.id),
       );
@@ -511,6 +526,7 @@ function send(question, force) {
   fit();
   scroll();
   if (turn.done) {
+    buttons();
     ui.box.scrollIntoView({ block: "start" });
     return;
   }

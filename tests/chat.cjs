@@ -6,10 +6,13 @@ const fs = require("node:fs"),
 const { JSDOM } = require("jsdom"),
   { Worker } = require("node:worker_threads");
 const read = (name) => fs.readFileSync("dist/" + name, "utf8");
-const dom = new JSDOM(read("index.html"), {
-  runScripts: "outside-only",
-  url: "https://example.test",
-});
+const dom = new JSDOM(
+  read(process.env.LEGACY ? "revision-3.html" : "index.html"),
+  {
+    runScripts: "outside-only",
+    url: "https://example.test",
+  },
+);
 const w = dom.window,
   ctx = dom.getInternalVMContext();
 w.matchMedia = () => ({ matches: false, addEventListener() {} });
@@ -101,7 +104,13 @@ async function main() {
       assert.equal(row.mode, "64M summary · guided steps");
       if (!row.compactAnswer) {
         assert(el.querySelectorAll(".steps li").length >= 3);
-        assert(el.querySelector(".scenario"));
+        if (row.work) {
+          assert(el.querySelector(".solution"));
+          assert(
+            el.querySelector(".solution-value").textContent === row.scenario,
+          );
+          assert(!el.querySelector(".scenario"));
+        } else assert(el.querySelector(".scenario"));
       }
     }
     if (graph) {
@@ -114,6 +123,107 @@ async function main() {
       assert(!el.querySelector(".process-canvas").hidden);
     }
     return row;
+  }
+  if (process.env.REVIEW) {
+    // Specific acceptance criteria for each turn. For calculations check the
+    // actual user scenario, never numbers from a generic worked example.
+    const has =
+      (...words) =>
+      ({ t }) =>
+        words.every((word) => (t.scenario || "").includes(word));
+    const delivered = has("7 to ship", "₹8,250");
+    const paid = has("₹5,250 outstanding");
+    const balance = has("₹8,000 outstanding");
+    const checks = [
+      delivered,
+      paid,
+      has("4 to ship", "14 of 18"),
+      ({ t, body }) =>
+        t.lessonKey === "stock" &&
+        /Purchase Receipt/.test(body) &&
+        /Transfer/.test(body),
+      has("110", "35", "145"),
+      has("110", "31", "141"),
+      balance,
+      ({ body }) =>
+        /separate rows/i.test(body) &&
+        /service/i.test(body) &&
+        /parts/i.test(body) &&
+        /Update Stock/.test(body),
+      ({ chart }) =>
+        /50/.test(chart) &&
+        /30/.test(chart) &&
+        /one sales invoice/i.test(chart),
+      ({ t }) =>
+        /3 returned/.test(t.text) &&
+        /Credit Note/.test(t.text) &&
+        /9/.test(t.text),
+      ({ t }) =>
+        /30 accepted/.test(t.text) &&
+        /2 rejected/.test(t.text) &&
+        /8 units/.test(t.text),
+      ({ t }) =>
+        [
+          "frm.set_query",
+          "item_code",
+          "items",
+          "disabled: 0",
+          "is_stock_item: 1",
+          "Sales Order",
+        ].every((x) => t.code?.includes(x)),
+      ({ t }) =>
+        /get_list/.test(t.text) &&
+        /get_all/.test(t.text) &&
+        /permission/.test(t.text),
+      ({ t }) => /Link/.test(t.text) && /Customer/.test(t.text),
+      ({ t }) => /links to (the )?Customer/.test(t.text),
+      ({ chart }) =>
+        /50,?000/.test(chart) &&
+        /Approval 2/.test(chart) &&
+        /Single approval/.test(chart),
+      ({ t }) =>
+        t.compactAnswer &&
+        /Sales Order/.test(t.text) &&
+        /Payment Entry/.test(t.text),
+      ({ body }) =>
+        /Delivery Note/.test(body) &&
+        /Update Stock/.test(body) &&
+        /already/.test(body),
+      delivered,
+      delivered,
+      delivered,
+      paid,
+      balance,
+      balance,
+      balance,
+      has("120 units"),
+      has("₹40,000 outstanding"),
+      has("₹35,000 outstanding"),
+    ];
+    let i = 0,
+      misses = [];
+    for (const conversation of require("./review.json")) {
+      run("changeChat(null)");
+      for (const question of conversation) {
+        const t = await ask(question, undefined, question.includes("Mermaid"));
+        const body = run("toText(current.turns.at(-1))");
+        const chart = run("mermaidText(current.turns.at(-1))");
+        if (!checks[i]({ t, body, chart })) misses.push(i + 1);
+        i++;
+      }
+    }
+    assert.equal(i, checks.length);
+    console.log(
+      "Review checks",
+      i - misses.length,
+      "/",
+      i,
+      "Missed questions",
+      misses,
+    );
+    if (!process.env.LEGACY) assert.equal(misses.length, 0);
+    await sleep(1000);
+    return;
   }
   await ask("Hello");
   await ask("How I manage my stock", "stock", true);

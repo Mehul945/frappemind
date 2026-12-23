@@ -1,5 +1,5 @@
 "use strict";
-// Only the local diagram catalog supplies Mermaid. The worker and prompts never supply markup.
+// Charts use reviewed labels and formatted numeric values. Never interpolate a prompt or model text.
 let graphSequence = 0,
   mermaidLoading = null;
 function getMermaid() {
@@ -137,20 +137,30 @@ function recipeHints(parent, keys) {
 }
 function lessonText(t) {
   const l = lessons[t.lessonKey];
-  const rows = ["### " + l.title, t.text];
+  const rows = ["### " + l.title];
+  if (t.work)
+    rows.push(
+      t.scenario,
+      t.work.lines
+        .map(([label, value]) => "- **" + label + "**  " + value)
+        .join("\n"),
+    );
+  rows.push(t.text);
   if (!t.compactAnswer) {
     rows.push(
       l.steps
         .map(([id, title, body], i) => i + 1 + ". **" + title + "**. " + body)
         .join("\n"),
     );
-    rows.push(
-      "**" +
-        (t.scenario ? "Your figures" : "Worked example") +
-        "**\n\n" +
-        (t.scenario || l.example),
-      l.tip,
-    );
+    if (!t.work && !t.omitExample)
+      rows.push(
+        "**" +
+          (t.scenario ? "Your figures" : "Worked example") +
+          "**\n\n" +
+          (t.scenario || l.example),
+        l.tip,
+      );
+    if (t.work || t.omitExample) rows.push(l.tip);
     if (!t.noDiagram) rows.push(graphMarkdown(t));
   }
   rows.push(
@@ -166,6 +176,33 @@ function renderLesson(t, ui) {
   const l = lessons[t.lessonKey];
   const title = node(ui.body, "h3", l.title, "lesson-title");
   ui.body.prepend(title);
+  if (t.work) {
+    const box = node(ui.body, "section", null, "solution");
+    const head = node(box, "div", null, "solve-header");
+    node(
+      head,
+      "strong",
+      t.beforeCase && t.memory?.kind === t.beforeCase.kind
+        ? "Calculation in this chat"
+        : "Calculated from your figures",
+    );
+    button(head, "Reset figures", () => send("Reset figures"), "link");
+    node(box, "div", t.scenario, "solution-value");
+    const rows = node(box, "dl");
+    for (const [label, value] of t.work.lines) {
+      const line = node(rows, "div");
+      node(line, "dt", label);
+      node(line, "dd", value);
+    }
+    ui.body.insertBefore(box, ui.response);
+  }
+  if (t.omitExample)
+    node(
+      ui.body,
+      "p",
+      "I could not verify all the figures in this question. The steps below are general guidance.",
+      "calc-warning",
+    );
   function steps(parent) {
     const list = node(parent, "ol", null, "steps");
     for (const [id, name, body] of l.steps) {
@@ -184,7 +221,7 @@ function renderLesson(t, ui) {
   if (!t.compactAnswer) {
     const firstExample = t.focus === "example" || t.scenario;
     const firstChart = t.focus === "diagram" && !t.noDiagram;
-    if (firstExample) example(ui.body);
+    if (firstExample && !t.work && !t.omitExample) example(ui.body);
     if (firstChart) renderGraph(ui.body, t);
     let expanded = ui.body;
     if (firstExample || firstChart) {
@@ -196,9 +233,10 @@ function renderLesson(t, ui) {
       );
     }
     steps(expanded);
-    if (!firstExample) example(expanded);
+    if (!firstExample && !t.omitExample) example(expanded);
     node(expanded, "p", l.tip, "lesson-tip");
-    if (!firstChart && !t.noDiagram) renderGraph(expanded, t);
+    if (!firstChart && !t.noDiagram)
+      renderGraph(t.chart ? ui.body : expanded, t);
   }
   const sources = node(ui.body, "details", null, "references");
   node(sources, "summary", l.refs.length + " source links");
@@ -216,5 +254,21 @@ function renderLesson(t, ui) {
       "link",
     );
   const hints = node(ui.body, "div", null, "hints");
+  if (t.work) {
+    const demo =
+      t.memory.kind === "invoice"
+        ? "Paid another 500"
+        : t.memory.kind === "sale"
+          ? "What is the remaining balance?"
+          : t.memory.kind === "stock"
+            ? "Received 10 more units"
+            : null;
+    if (demo)
+      button(hints, "Try a follow-up", () => {
+        input.value = demo;
+        fit();
+        input.focus();
+      });
+  }
   recipeHints(hints, l.next);
 }

@@ -21,7 +21,7 @@ w.SVGElement.prototype.getComputedTextLength = function () {
   return this.getBBox().width;
 };
 w.eval(
-  ["retrieve", "dialogue", "workflows"].map(read).join("\n") +
+  ["retrieve", "dialogue", "workflows", "cases"].map(read).join("\n") +
     "\nwindow.lib={guide,lessons,graphPaths,mermaidText,planTurn,verifiedSummary}",
 );
 const { lessons, guide, graphPaths, mermaidText, planTurn } = w.lib;
@@ -61,6 +61,27 @@ w.mermaid.initialize({
     for (const rel of l.next) if (!lessons[rel]) errors.push([key, rel]);
   }
   for (const id of Object.keys(graphPaths)) await test({ docId: id });
+  let generated = 0;
+  const unique = new Set();
+  for (const conversation of require("./review.json")) {
+    let last;
+    for (const q of conversation) {
+      const t = planTurn(q, last);
+      if (t.chart && !unique.has(t.chart)) {
+        await test(t);
+        unique.add(t.chart);
+        generated++;
+      }
+      last = t;
+    }
+  }
+  const alt = planTurn(
+    "Draw the workflow for a purchase order at least ₹70000 that needs three approvals. Lower amounts require no approval.",
+  );
+  if (!alt.chart?.includes("Approval 3")) throw Error("Missing third stage");
+  await test(alt);
+  generated++;
+  console.log("Additional scenario graphs", generated);
   console.log(
     "Parsed " + graphCount + ", rendered " + rendered + ". Errors:",
     errors.length,

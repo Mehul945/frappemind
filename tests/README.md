@@ -1,4 +1,4 @@
-# MiniMind workflow checks
+# FrappeMind workflow checks
 
 Use Node 24. From the repository root run the following commands.
 
@@ -31,7 +31,7 @@ The browser applies the compressed difference to the loaded weights for workflow
 
 ## Revision 4
 
-The archived Revision 3 is Site version 2, source commit 7aaf5bf90228369178ddf5b57fa3ff241defad62. The comparison page revision-3.html runs the previous JS and CSS from r3 with the unchanged retrieval index, worker, weights, Mermaid bundle and loader. Keep these shared files immutable while the comparison page relies on them. No chat history passes between the tabs.
+The archived Revision 3 is Site version 2, source commit 7aaf5bf90228369178ddf5b57fa3ff241defad62. The comparison page revision-3.html runs the previous JS and CSS from r3 with the unchanged retrieval index, worker, weights, Mermaid bundle and original loader. Keep these shared files immutable while the comparison page relies on them. No chat history passes between the tabs.
 
 Revision 4 adds a local scenario calculator, per-chat memory and graphs for supported order, payment, stock and approval questions. Values use hundredths. A new explicit starting balance or invoice total starts another example. Additional receipts apply to the current invoice. Reset figures clears the active case. An inferred bill is an estimate on the delivered units before adjustments. The app has no connection to company records.
 

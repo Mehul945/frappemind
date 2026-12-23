@@ -55,7 +55,7 @@ const scenarioEngine = (() => {
       docId: l.source[0],
       title: l.title,
       context: l.context,
-      mode: "MiniMind · workflow",
+      mode: "FrappeMind · workflow",
       scenario,
       work: { lines, caption },
       memory,

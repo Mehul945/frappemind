@@ -91,17 +91,17 @@ $("modal").onclick = (e) => {
   }
 };
 $("about").onclick = $("state").onclick = () => {
-  const box = modal("MiniMind Chat · Revision 4");
+  const box = modal("FrappeMind Chat · Revision 4");
   node(
     box,
     "p",
-    "A local assistant for ERPNext 16.64.0 and Frappe 16.68.0. Answers use the 63.9 million parameter MiniMind-3 model, directly fine-tuned on these guides and compressed for your browser.",
+    "A local assistant for ERPNext 16.64.0 and Frappe 16.68.0. FrappeMind 64M is an independent adaptation of MiniMind-3. Its 63.9 million parameters were fine-tuned for this assistant and compressed for local inference.",
   );
   node(box, "h3", "How answers work");
   node(
     box,
     "p",
-    "For 22 workflows, MiniMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 3 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
+    "For 22 workflows, FrappeMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 3 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
   );
   node(
     box,
@@ -118,7 +118,7 @@ $("about").onclick = $("state").onclick = () => {
     node(
       box,
       "p",
-      "The workflow weights are unavailable. Guided answers use reference summaries. Other answers still use MiniMind.",
+      "The workflow weights are unavailable. Guided answers use reference summaries. Other answers still use FrappeMind.",
     );
   if (failure)
     node(
@@ -128,7 +128,7 @@ $("about").onclick = $("state").onclick = () => {
     );
   external(
     box,
-    "MiniMind on GitHub",
+    "MiniMind base model on GitHub",
     "https://github.com/jingyaogong/minimind",
   );
   const legal = node(box, "a", "Sources and licenses", "link");
@@ -328,7 +328,7 @@ function renderTurn(t) {
   node(box, "div", t.question, "question");
   const line = node(box, "div", null, "byline");
   icon(node(line, "span", null, "logo"), "mark");
-  node(line, "span", "MiniMind");
+  node(line, "span", "FrappeMind");
   const label = node(line, "small", t.mode),
     body = node(box, "div", null, "body"),
     response = node(body, "div", t.text || "Retrieving context", "response");
@@ -440,13 +440,13 @@ function finishUI(t, ui) {
 $("export").onclick = () => {
   if (!current) return;
   const str =
-    "# MiniMind · Frappe and ERPNext v16\n\n" +
+    "# FrappeMind Chat · Frappe and ERPNext v16\n\n" +
     current.turns
       .map((t) => "## " + t.question + "\n\n" + t.mode + "\n\n" + toText(t))
       .join("\n\n");
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([str], { type: "text/markdown" }));
-  link.download = "MiniMind-chat.md";
+  link.download = "FrappeMind-chat.md";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 3000);
 };

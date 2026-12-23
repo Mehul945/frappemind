@@ -1,4 +1,5 @@
-MiniMind Chat v16
+FrappeMind Chat · Revision 4
+Previously named MiniMind Chat v16. Revision 3 retains its original name.
 An independent adaptation of MiniMind-3 by Jingyao Gong and contributors.
 https://github.com/jingyaogong/minimind
 https://huggingface.co/jingyaogong/minimind-3/tree/f92512d4cd6142fa9acc0d6022375049a8974bf6

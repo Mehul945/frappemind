@@ -1444,7 +1444,7 @@ function routedTurn(question, previous, scope = "All", force) {
   }
   if (
     !force &&
-    /^(?:hello|hi|hey|help|how are you|what can you do|who are you|hello minimind|good morning)$/.test(
+    /^(?:hello|hi|hey|help|how are you|what can you do|who are you|hello minimind|hello frappemind|hi frappemind|good morning)$/.test(
       s,
     )
   )
@@ -1572,7 +1572,7 @@ function routedTurn(question, previous, scope = "All", force) {
       lessonKey: key,
       title: l.title,
       context: l.context,
-      mode: "MiniMind · workflow",
+      mode: "FrappeMind · workflow",
       focus,
       compactAnswer,
       noDiagram:

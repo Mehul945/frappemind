@@ -620,7 +620,7 @@ function basicPlan(question, previous, scope, force) {
   return {
     docId: chosen.id,
     context: chosen.answer,
-    mode: "MiniMind 64M",
+    mode: "FrappeMind 64M",
     code,
     tableId: codeDoc?.id || KB.tables.find((t) => t.nt === chosen.nt)?.id,
     options,
@@ -652,6 +652,6 @@ function describeColumn(table, col, s, no) {
     tableId: table.id,
     field: col,
     context: col[0] + " = " + col[2] + (col[3] ? " -> " + col[3] : ""),
-    mode: "MiniMind 64M",
+    mode: "FrappeMind 64M",
   };
 }

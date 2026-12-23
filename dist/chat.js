@@ -47,6 +47,7 @@ function external(parent, text, url) {
   icon(a, "external");
   return a;
 }
+let workflowReady = false;
 let serial = 0,
   worker = null,
   ready = false,
@@ -90,7 +91,7 @@ $("modal").onclick = (e) => {
   }
 };
 $("about").onclick = $("state").onclick = () => {
-  const box = modal("MiniMind Chat · Revision 2");
+  const box = modal("MiniMind Chat · Revision 3");
   node(
     box,
     "p",
@@ -100,7 +101,7 @@ $("about").onclick = $("state").onclick = () => {
   node(
     box,
     "p",
-    "Search selects a guide or field definition. MiniMind receives your question and that evidence to generate a brief answer. It often repeats learned wording. A reference label marks direct notes, code, field lists or fallback messages. Open the source below each answer to verify it.",
+    "For 22 workflows, MiniMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. Some examples use quantities from your message. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
   );
   node(
     box,
@@ -113,6 +114,12 @@ $("about").onclick = $("state").onclick = () => {
     "p",
     "Chats stay in this tab and disappear when you reload or close it. Use the download button to keep a Markdown copy. This app does not access your ERP records. Source links open external sites.",
   );
+  if (ready && !workflowReady)
+    node(
+      box,
+      "p",
+      "The workflow weights are unavailable. Guided answers use reference summaries. Other answers still use MiniMind.",
+    );
   if (failure)
     node(
       box,
@@ -125,7 +132,9 @@ $("about").onclick = $("state").onclick = () => {
     "https://github.com/jingyaogong/minimind",
   );
   const legal = node(box, "a", "Sources and licenses", "link");
-  legal.href="NOTICES.txt";legal.target="_blank";legal.rel="noopener noreferrer";
+  legal.href = "NOTICES.txt";
+  legal.target = "_blank";
+  legal.rel = "noopener noreferrer";
 };
 function fit() {
   input.style.height = "auto";
@@ -136,7 +145,7 @@ function fit() {
 }
 function buttons() {
   $("send").disabled = !busy && (!input.value.trim() || (!ready && !failure));
-  $("send").textContent=busy?"Stop":"Send";
+  $("send").textContent = busy ? "Stop" : "Send";
   $("send").title = busy ? "Stop generating" : "Send message";
   $("send").setAttribute("aria-label", $("send").title);
   $("export").disabled = !current?.turns.length || !!busy;
@@ -290,9 +299,14 @@ function showEvidence(t) {
   );
 }
 function toText(t) {
+  if (t.mode === "Stopped") return t.text;
+  if (t.lessonKey) return lessonText(t);
   const d = getDoc(t.docId);
   return [
+    t.stepName,
     t.text,
+    t.stepBody !== t.text ? t.stepBody : "",
+    t.diagramRequested && mermaidText(t) ? graphMarkdown(t) : "",
     t.steps && d?.answer && t.text !== d.answer ? "\n" + d.answer : "",
     t.code ? "\n```\n" + t.code + "\n```" : "",
     t.table && d
@@ -325,6 +339,16 @@ function finishUI(t, ui) {
   ui.label.textContent = t.mode;
   ui.response.textContent = t.text;
   ui.response.className = "response";
+  if (t.lessonKey && t.mode !== "Stopped") {
+    renderLesson(t, ui);
+    return;
+  }
+  if (t.stepName && t.mode !== "Stopped") {
+    ui.body.prepend(node(ui.body, "h3", t.stepName, "lesson-title"));
+    if (t.stepBody !== t.text) node(ui.body, "p", t.stepBody, "lesson-tip");
+  }
+  if (t.mode !== "Stopped" && t.diagramRequested && mermaidText(t))
+    renderGraph(ui.body, t);
   if (t.table && d?.fields?.some((f) => !t.required || f[4]))
     fieldTable(
       ui.body,
@@ -355,6 +379,32 @@ function finishUI(t, ui) {
   if (t.mode === "Stopped")
     button(foot, "Try again", () => send(t.question), "link");
   const hints = node(ui.body, "div", null, "hints");
+  if (t.mode === "Stopped") return;
+  if (t.origin) {
+    if (t.stepIndex + 1 < lessons[t.origin].steps.length)
+      button(hints, "Next step", () =>
+        send(
+          "Explain step " + (t.stepIndex + 2),
+          "step/" + t.origin + "/" + (t.stepIndex + 1),
+        ),
+      );
+    recipeHints(hints, [t.origin]);
+  }
+  if (t.related)
+    recipeHints(
+      hints,
+      t.related.filter((k) => k !== t.origin),
+    );
+  if (t.greeting)
+    recipeHints(hints, ["stock", "sales", "productionapp", "integration"]);
+  if (d?.kind === "Guide" && !t.field) {
+    if (!t.diagramRequested && diagramFor(t))
+      button(hints, "Show diagram", () =>
+        send("Show a diagram for " + d.title, d.id),
+      );
+    const k = parentKey(d.id);
+    if (k && k !== t.origin) recipeHints(hints, [k]);
+  }
   for (let id of t.options || []) {
     const opt = getDoc(id);
     if (opt)
@@ -401,6 +451,10 @@ function finalize(text, mode) {
 function backup(why) {
   const t = busy.turn,
     d = getDoc(t.docId);
+  if (t.lessonKey) {
+    finalize(lessons[t.lessonKey].context, "Reference · guided steps");
+    return;
+  }
   finalize(
     t.field
       ? "Indexed field " +
@@ -432,8 +486,11 @@ function send(question, force) {
   current.scope = $("scope").value;
   app.classList.remove("landing");
   const prev = current.turns.at(-1),
-    plan = planTurn(question, prev, current.scope, force);
+    plan = force?.startsWith("step/")
+      ? planTurn(question, { lessonKey: force.split("/")[1] }, current.scope)
+      : planTurn(question, prev, current.scope, force);
   const turn = {
+    ...plan,
     question,
     docId: plan.docId || plan.source,
     tableId: plan.tableId,
@@ -460,7 +517,7 @@ function send(question, force) {
   const id = ++serial;
   busy = { id, ui, turn };
   buttons();
-  if (failure) {
+  if (failure || (turn.lessonKey && !workflowReady)) {
     backup("Reference · model unavailable");
     return;
   }
@@ -469,7 +526,8 @@ function send(question, force) {
     type: "ask",
     id,
     question,
-    title: d.title,
+    title: plan.title || d.title,
+    workflow: !!plan.lessonKey,
     context: plan.context,
   });
 }
@@ -488,6 +546,7 @@ function engineFailure() {
 }
 function onWorker({ data: m }) {
   if (m.ready) {
+    workflowReady = !!m.workflow;
     $("loading").hidden = true;
     ready = true;
     $("state").className = "ready";
@@ -506,13 +565,21 @@ function onWorker({ data: m }) {
     return;
   }
   if (m.progress) {
-    ui.response.textContent = "Reading " + getDoc(t.docId).title;
+    ui.response.textContent = "Reading " + (t.title || getDoc(t.docId).title);
     return;
   }
   if (m.text && !m.done) {
     ui.response.textContent = "Writing a local answer…";
   }
   if (!m.done) return;
+  if (t.lessonKey) {
+    if (!m.ended || !verifiedSummary(t.lessonKey, m.text)) {
+      backup("Reference · guided steps");
+      return;
+    }
+    finalize(m.text, "64M summary · guided steps");
+    return;
+  }
   const d = getDoc(t.docId);
   if (t.field) {
     const [n, , k, to] = t.field;
@@ -578,6 +645,5 @@ for (const [key, label, q] of examples) {
     key,
   );
   b.title = q;
-
 }
 changeChat(null);

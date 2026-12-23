@@ -45,16 +45,8 @@ const simpleNames = new Set([
   "route",
 ]);
 const examples = [
-  [
-    "bill",
-    "Record a partial payment",
-    "How do I record a partial payment against an invoice?",
-  ],
-  [
-    "stock",
-    "Move stock between warehouses",
-    "How do I move stock between warehouses?",
-  ],
+  ["bill", "Explore the selling cycle", "Show me selling cycle"],
+  ["stock", "Manage stock", "How I manage my stock"],
   [
     "code",
     "Filter a Link field in a child table",
@@ -91,7 +83,7 @@ const links = {
   custom: ["fixtures", "meta"],
   meta: ["custom", "getdoc"],
 };
-function planTurn(question, previous, scope, force) {
+function basicPlan(question, previous, scope, force) {
   const s = normalized(question);
   const last = previous?.docId ? getDoc(previous.docId) : null;
   const prev = scope === "All" || scope === last?.product ? last : null;

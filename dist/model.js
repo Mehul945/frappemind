@@ -79,14 +79,29 @@ async function generate({id,question,title,context},emit){
  }
  emit({id,done:true,ended,text:decode(answer).trim(),count:answer.length,prefill:Math.round(start-t0),time:Math.round(performance.now()-t0)});
 }
+let workflowMask=null, onWorkflow=false;
+function selectWeights(requested){
+ if(requested===onWorkflow)return;
+ if(!workflowMask)throw Error("Missing workflow weights");
+ const mask=workflowMask;
+ const dst=new Uint32Array(engine.memory.buffer,engine.weights()+mask[0]*4,mask.length-1);
+ for(let j=0;j<dst.length;j++)dst[j]^=mask[j+1];
+ onWorkflow=requested;
+}
 if(typeof module!=='undefined'&&module.exports){
  module.exports={loadModel,generate,encode,prompt,decode,forward,logits:()=>Array.from(new Float32Array(engine.memory.buffer,engine.logits(),6400))};
 }else{
  self.onmessage=async({data})=>{
   try{
-   if(data.type==='init'){loadModel(data.buffer);self.postMessage({ready:true})}
+   if(data.type==='init'){loadModel(data.buffer);
+    if(data.patch){
+     const mask=new Uint32Array(data.patch);
+     if((mask[0]+mask.length-1)*4>data.buffer.byteLength)throw Error('Invalid workflow offset');
+     workflowMask=mask;
+    }
+    self.postMessage({ready:true,workflow:!!workflowMask})}
    else if(data.type==='stop')active=-1;
-   else await generate(data,msg=>self.postMessage(msg));
+   else {selectWeights(!!data.workflow);await generate(data,msg=>self.postMessage(msg));}
   }catch(e){self.postMessage({id:data.id,error:e.message})}
  }
 }

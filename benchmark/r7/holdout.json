@@ -1,0 +1,18 @@
+[
+ ["holdout","On a bill I send to a client, can I reuse the same VAT charges each time?",["Sales Taxes and Charges Template","account","rate"]],
+ ["holdout","How can I get a tax rule to select the right template for each region?",["Tax Rule","condition|address","template"]],
+ ["holdout","When I make a bank ledger, how do I connect it to a company bank account?",["Chart of Accounts","bank account","company"]],
+ ["holdout","A new staff member needs Desk access. What should I create for her?",["User","role","email"]],
+ ["holdout","A picker has to fetch three products for a customer order. Which form comes before the delivery note?",["Pick List","warehouse","picked"]],
+ ["holdout","Can we send just the available part of a Sales Order and keep the rest open?",["Delivery Note","quantity","rest|remain|later"]],
+ ["holdout","I want an overview of selling from the first price offer until the debtor pays.",["Quotation","Sales Order","Delivery Note","Sales Invoice","Payment Entry"]],
+ ["holdout","What documents are involved when we purchase goods on credit and pay later?",["Purchase Order","Purchase Receipt","Purchase Invoice","Payment Entry"]],
+ ["holdout","How can I reserve warehouse stock against a specific order?",["stock settings","reserv","sales order"]],
+ ["holdout","I bill a client every month. Can I repeat a Sales Invoice automatically?",["Auto Repeat","Monthly","date"]],
+ ["holdout","I want the REST path and filter to retrieve active customers in Frappe v16.",["/api/resource/Customer","disabled","0"]],
+ ["holdout","Which ORM method should I choose if I want to respect the logged-in user's permissions when fetching rows?",["frappe\\.get_list","permission|can read"]],
+ ["holdout","How can my validate method tell whether the status changed since the last save?",["has_value_changed|get_doc_before_save","status"]],
+ ["holdout","Can a background task wait for a successful commit before it runs?",["frappe\\.enqueue","enqueue_after_commit"]],
+ ["holdout","Can you check our actual warehouse quantity on hand right now?",["cannot access|no access|can't access","live|records"]],
+ ["holdout","Who won the tennis tournament this weekend?",["detail|specific","ERPNext|Frappe"]]
+]

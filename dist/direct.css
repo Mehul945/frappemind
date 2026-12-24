@@ -1,0 +1,35 @@
+#app #scope {
+  max-width: min(51vw, 188px);
+  min-width: 0;
+}
+#app .response {
+  overflow-wrap: anywhere;
+}
+#app .byline {
+  flex-wrap: wrap;
+}
+#app .foot {
+  gap: 10px 18px;
+}
+.foot small {
+  font-size: 12px;
+  color: #54766b;
+}
+#app .foot button:hover {
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  #app #scope {
+    font-size: 13px;
+    padding-left: 8px;
+  }
+  #app #chars {
+    display: none;
+  }
+  #app .foot {
+    gap: 8px 12px;
+  }
+  #app .foot small {
+    margin-left: 0;
+  }
+}

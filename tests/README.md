@@ -3,9 +3,12 @@
 Use Node 24. From the repository root run the following commands.
 
     npm install --no-save --no-package-lock jsdom@26.1.0
+    node tests/direct.cjs
     node tests/routes.cjs
     node tests/graphs.cjs
     node tests/chat.cjs
+
+The direct test loads Revision 7 with the real WebAssembly worker in a simulated DOM. It compares chat responses with benchmark outputs, verifies the checkpoint download and checks the network paths, worker inputs, copy, stop, history, switching weights and failed verification. See the [direct benchmark](../benchmark/r7/README.md). The other tests cover archived releases, with chat.cjs defaulting to revision-6.html.
 
 The 60 routing checks cover the 22 workflows and follow-up questions. These are development tests used to refine the router. They measure topic selection and include the two reported misses. They do not establish general accuracy. The remaining assertions cover field lookups, scope, step numbers, examples and live-data limits.
 
@@ -40,6 +43,7 @@ The existing 64M model continues to generate guided summaries. Calculations, cus
 Run from the source root with jsdom installed as above.
 
     node tests/scenarios.cjs
+    node tests/direct.cjs
     node tests/routes.cjs
     node tests/graphs.cjs
     LEGACY=1 node tests/chat.cjs
@@ -56,6 +60,7 @@ Review example workflows against the linked v16 sources. Calculations are limite
 The default suite now loads the v16 reference layer. The chat smoke test also opens source search, selects a field and a signature, verifies the transit diagram and follows up on a job example. The graph suite covers 74 diagrams in a simulated DOM. The [benchmark notes](../benchmark/README.md) describe the comparison, failures, additional samples and the optional command-line experiment. Use BASELINE=1 to load revision-4.html with the archived chat script and original shared assets.
 
     node tests/reference.cjs
+    node tests/direct.cjs
     node tests/routes.cjs
     node tests/graphs.cjs
     node tests/scenarios.cjs

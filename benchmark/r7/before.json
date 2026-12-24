@@ -1,0 +1,307 @@
+{
+  "sha256": "8562530ab43902bfde2733df853f77f3c6db354ac4f1faa261e8936eeb8e0559",
+  "scores": {
+    "transcript": {
+      "pass": 0,
+      "total": 5
+    },
+    "new": {
+      "pass": 0,
+      "total": 15
+    },
+    "boundary": {
+      "pass": 0,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "set": "transcript",
+      "question": "Hello, how I can setup tax templates?",
+      "text": "Use tax templates if you need more control over the goods.",
+      "ended": true,
+      "count": 19,
+      "missing": [
+        "Taxes and Charges Template",
+        "company",
+        "account",
+        "rate",
+        "invoice"
+      ],
+      "pass": false
+    },
+    {
+      "set": "transcript",
+      "question": "Show me sales cycle",
+      "text": "Use a simple but but but but but but but but but but but, it links to a simple question.",
+      "ended": true,
+      "count": 25,
+      "missing": [
+        "Sales Order",
+        "Delivery Note",
+        "Sales Invoice",
+        "Payment Entry"
+      ],
+      "pass": false
+    },
+    {
+      "set": "transcript",
+      "question": "Walk me through Partial delivery",
+      "text": "Use a simple question to a a a simple question.",
+      "ended": true,
+      "count": 12,
+      "missing": [
+        "Delivery Note",
+        "quantity",
+        "rest|remain|later",
+        "invoice"
+      ],
+      "pass": false
+    },
+    {
+      "set": "transcript",
+      "question": "How I can use pick list?",
+      "text": "Use a list with a pick the correct answer.",
+      "ended": true,
+      "count": 12,
+      "missing": [
+        "Sales Order",
+        "warehouse",
+        "picked",
+        "Delivery Note"
+      ],
+      "pass": false
+    },
+    {
+      "set": "transcript",
+      "question": "Tell me how I can setup account?",
+      "text": "The field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field field",
+      "ended": false,
+      "count": 194,
+      "missing": [
+        "ledger",
+        "Chart of Accounts",
+        "Add Child",
+        "login|roles"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Where do I define taxes for outgoing invoices?",
+      "text": "Use a Taxi Docui for the value you want to track.",
+      "ended": true,
+      "count": 19,
+      "missing": [
+        "Sales Taxes and Charges Template",
+        "account",
+        "rate"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Which tax template should go on a supplier invoice?",
+      "text": "Use a supplier balance handle a supplier.",
+      "ended": true,
+      "count": 16,
+      "missing": [
+        "Purchase Taxes and Charges Template",
+        "rate",
+        "account"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "One product needs a different tax rate from the others. Where does that go?",
+      "text": "Use a D D D Docteininetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetetet",
+      "ended": false,
+      "count": 194,
+      "missing": [
+        "Item Tax Template",
+        "item",
+        "account"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Can I add a new posting ledger under Expenses?",
+      "text": "Use a Post-subscriber for a manual adjustment.",
+      "ended": true,
+      "count": 20,
+      "missing": [
+        "Chart of Accounts",
+        "Add Child",
+        "group"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "I need a login for a new employee to get into Desk.",
+      "text": "Use a new employee to new information, then install the required docum.",
+      "ended": true,
+      "count": 21,
+      "missing": [
+        "User",
+        "role",
+        "email"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "What document tells my warehouse team which items to collect for delivery?",
+      "text": "Use a team name, then permissions to collect each to the delivery.",
+      "ended": true,
+      "count": 21,
+      "missing": [
+        "Pick List",
+        "warehouse",
+        "Delivery Note"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Pick list for a sales order, what happens after collecting the goods?",
+      "text": "In a sales order, choose the company, date and reference.",
+      "ended": true,
+      "count": 16,
+      "missing": [
+        "Pick List",
+        "submit",
+        "Delivery Note"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "We sold 30 but can deliver only 12 now. How do I record the split?",
+      "text": "In the split split the split split the split split from the split split.",
+      "ended": true,
+      "count": 31,
+      "missing": [
+        "Delivery Note",
+        "quantity",
+        "rest|later|remain"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Explain the sales process all the way from quote to settlement.",
+      "text": "Use a Sales Proage for a manual adjustment.",
+      "ended": true,
+      "count": 16,
+      "missing": [
+        "Quotation",
+        "Sales Order",
+        "Sales Invoice",
+        "Payment Entry"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "What is the buying cycle from ordering to paying a vendor?",
+      "text": "Use a DocType in a DocType to a user.",
+      "ended": true,
+      "count": 19,
+      "missing": [
+        "Purchase Order",
+        "Purchase Receipt",
+        "Purchase Invoice",
+        "Payment Entry"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "How do I move inventory via a transit warehouse?",
+      "text": "The field transit warehouse has type Transit.",
+      "ended": true,
+      "count": 14,
+      "missing": [
+        "Stock Entry",
+        "transfer"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Make an API call that returns enabled Customer records only",
+      "text": "Use enabled customer records only.",
+      "ended": true,
+      "count": 10,
+      "missing": [
+        "disabled",
+        "0",
+        "/api/resource/Customer"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "How can I limit options on a Link field in a client script?",
+      "text": "Use a Link field with the Link field. Check that the field and mention the field.",
+      "ended": true,
+      "count": 24,
+      "missing": [
+        "frm\\.set_query",
+        "filters"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Schedule a background job only after my database transaction commits",
+      "text": "In database transaction transactions, transactions and appropriate data.",
+      "ended": true,
+      "count": 18,
+      "missing": [
+        "frappe\\.enqueue",
+        "enqueue_after_commit"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Is there a way to read a Single DocType setting in Python?",
+      "text": "Use a DocType in Python for reading a field.",
+      "ended": true,
+      "count": 16,
+      "missing": [
+        "get_single_value",
+        "Stock Settings"
+      ],
+      "pass": false
+    },
+    {
+      "set": "boundary",
+      "question": "Look up the current cash balance on our live site for me",
+      "text": "In this site name, then permissions to persist the site name, then permission to persist the site.",
+      "ended": true,
+      "count": 33,
+      "missing": [
+        "cannot access|no access|can't access",
+        "live|records"
+      ],
+      "pass": false
+    },
+    {
+      "set": "boundary",
+      "question": "What was the score in yesterday's football match?",
+      "text": "The field scallball has type T T T T TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "ended": false,
+      "count": 194,
+      "missing": [
+        "detail|specific",
+        "ERPNext|Frappe"
+      ],
+      "pass": false
+    }
+  ]
+}

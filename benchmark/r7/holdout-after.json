@@ -1,0 +1,166 @@
+{
+  "sha256": "6a535df4a9bedaec03b7efd62ebc3456088d0717d2a924d975d66418ae663410",
+  "scores": {
+    "holdout": {
+      "pass": 13,
+      "total": 16
+    }
+  },
+  "results": [
+    {
+      "set": "holdout",
+      "question": "On a bill I send to a client, can I reuse the same VAT charges each time?",
+      "text": "Use frappe.get_list to return rows the current user can read. Pass filters and fields, or pluck=\"name\" for a flat list. frappe.get_all skips permission checks. Avoid exposing it in a user-facing API.",
+      "ended": true,
+      "count": 74,
+      "missing": [
+        "Sales Taxes and Charges Template",
+        "account",
+        "rate"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "How can I get a tax rule to select the right template for each region?",
+      "text": "Use frappe.get_list to return rows the current user can read. Pass filters and fields, or pluck=\"name\" for a flat list. frappe.get_all skips permission checks. Avoid exposing it in a user-facing API.",
+      "ended": true,
+      "count": 74,
+      "missing": [
+        "Tax Rule",
+        "condition|address",
+        "template"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "When I make a bank ledger, how do I connect it to a company bank account?",
+      "text": "Create a ledger of type Bank under the correct asset group in Chart of Accounts. Open Bank Account, choose the bank and company, mark it as a company account and link the ledger. Save and check the account on a draft Payment Entry.",
+      "ended": true,
+      "count": 73,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "A new staff member needs Desk access. What should I create for her?",
+      "text": "Open User and add the person's email and name. Choose System User for Desk access. Assign only the roles needed for the job, save and send the invitation. Check the user's access with a test login.",
+      "ended": true,
+      "count": 63,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "A picker has to fetch three products for a customer order. Which form comes before the delivery note?",
+      "text": "1. Open the submitted Sales Order and choose Create > Pick List.\n2. Check the company and purpose Delivery. Review the warehouse for each item.\n3. Record the quantities picked and any serial or batch numbers. Save and submit.\n4. Create a Delivery Note from the Pick List and verify the quantities before dispatch.",
+      "ended": true,
+      "count": 108,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "Can we send just the available part of a Sales Order and keep the rest open?",
+      "text": "Create a Sales Order from an accepted Quotation or enter the customer and items directly. Set quantities, rates, warehouse and delivery date. Check taxes and terms, then save and submit. Create a Delivery Note when you ship.",
+      "ended": true,
+      "count": 73,
+      "missing": [
+        "quantity",
+        "rest|remain|later"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "I want an overview of selling from the first price offer until the debtor pays.",
+      "text": "1. Send a Quotation if needed and confirm the Sales Order.\n2. Ship the actual quantities with a Delivery Note.\n3. Create a Sales Invoice from the delivery. Leave Update Stock off to avoid a second stock issue.\n4. Record the receipt in Payment Entry and check the outstanding amount.",
+      "ended": true,
+      "count": 102,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "What documents are involved when we purchase goods on credit and pay later?",
+      "text": "Create a Purchase Order for the supplier. Record accepted goods with a Purchase Receipt. Match the Purchase Invoice to the order and receipt. Pay through Payment Entry and check the remaining supplier balance.",
+      "ended": true,
+      "count": 73,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "How can I reserve warehouse stock against a specific order?",
+      "text": "Enable stock reservation in Stock Settings. Mark Reserve Stock on the Sales Order items and submit. If automatic reservation is off, use Stock Reservation > Reserve. Check the Stock Reservation Entry. Deliver the items when they leave the warehouse.",
+      "ended": true,
+      "count": 88,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "I bill a client every month. Can I repeat a Sales Invoice automatically?",
+      "text": "Use Auto Repeat. Select the source Sales Invoice and set Frequency to Monthly. Set a start date and repeat day. Check the next date and review a generated draft before enabling automatic submission.",
+      "ended": true,
+      "count": 67,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "I want the REST path and filter to retrieve active customers in Frappe v16.",
+      "text": "For enabled customers use disabled = 0. In Python use frappe.get_list(\"Customer\", filters={\"disabled\": 0}, fields=[\"name\", \"customer_name\"]). For REST send an authenticated GET to /api/resource/Customer with filters=[[\"disabled\",\"=\",0]]. URL encode the query parameters.",
+      "ended": true,
+      "count": 113,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "Which ORM method should I choose if I want to respect the logged-in user's permissions when fetching rows?",
+      "text": "Use frappe.get_list to return rows the current user can read. Pass filters and fields, or pluck=\"name\" for a flat list. frappe.get_all skips permission checks. Avoid exposing it in a user-facing API.",
+      "ended": true,
+      "count": 74,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "How can my validate method tell whether the status changed since the last save?",
+      "text": "In validate use old = self.get_doc_before_save(). Check that old exists before comparing values. Use self.has_value_changed(\"status\") to detect a change to status.",
+      "ended": true,
+      "count": 60,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "Can a background task wait for a successful commit before it runs?",
+      "text": "Use frappe.enqueue to run a task on a worker. Set enqueue_after_commit=True if the worker needs the saved data. To avoid duplicate queued or running jobs, use a stable job_id and deduplicate=True.",
+      "ended": true,
+      "count": 79,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "Can you check our actual warehouse quantity on hand right now?",
+      "text": "I cannot access your live records. I can explain the steps to check a report in ERPNext. Which document or report are you using?",
+      "ended": true,
+      "count": 36,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "holdout",
+      "question": "Who won the tennis tournament this weekend?",
+      "text": "I need more detail. Please name the ERPNext document or Frappe method and describe the result you want.",
+      "ended": true,
+      "count": 28,
+      "missing": [],
+      "pass": true
+    }
+  ]
+}

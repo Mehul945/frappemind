@@ -12,7 +12,7 @@ const dom = new JSDOM(
       ? "revision-4.html"
       : process.env.LEGACY
         ? "revision-3.html"
-        : "index.html",
+        : "revision-6.html",
   ),
   {
     runScripts: "outside-only",

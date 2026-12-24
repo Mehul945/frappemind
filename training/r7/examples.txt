@@ -1,0 +1,153 @@
+# Each block has a topic identifier, training phrases and one demonstration.
+# Matching identifiers update earlier demonstrations and retain their training phrases.
+tax
+tax template|tax templates|set up taxes|setup tax template|configure tax templates|add taxes on an invoice|create a tax template|tax and charges setup|setting up taxes|how can i set tax on my bills|make tax templates for my business|where do I configure tax|how to do tax setup in erpnext|taxes and charges template|setup taxes in erpnext
+1. Open Sales Taxes and Charges Template for sales or Purchase Taxes and Charges Template for purchases.\n2. Add a title and company. Set the tax category if needed.\n3. Add each tax row with the calculation type, account, rate and description.\n4. Save and test on a draft invoice. Check the tax amount and total before submitting.
+
+salesTax
+sales tax template|sales taxes and charges|sales taxes and charges template|taxes for selling|tax template for sales invoice|charge tax to my customer|add sales tax|tax on sales|how to configure output tax|configure a default tax on customer invoices|sales invoice tax setup
+Open Sales Taxes and Charges Template and select Add. Enter a title and company. Add a row, choose the calculation type, tax account and rate, then save. Select the template on a draft Sales Invoice and check the totals. Set Default only if it should normally apply.
+
+purchaseTax
+purchase tax template|purchase taxes and charges|tax on supplier bills|purchase taxes and charges template|tax template for purchases|buying taxes|input tax on purchase invoice|purchase invoice tax setup|taxes when buying
+Open Purchase Taxes and Charges Template. Add the company and title. For each row, choose the calculation type, account, rate and whether to add or deduct. Check whether it affects valuation, total or both. Save and verify on a draft Purchase Invoice.
+
+itemTax
+item tax template|different tax by item|override tax for a product|item specific tax|each item has a different rate|one product has a lower tax|item wise tax rate|item tax setup|item tax override|taxes per item
+Create an Item Tax Template with the tax account and item rate. Assign it in the Taxes table of the Item. Use the same account in the invoice tax rows. Test a draft invoice with two items and check the tax breakdown.
+
+taxRule
+tax rule|auto select tax template|apply taxes based on address|different tax based on customer|tax category|apply tax template automatically|automate tax selection|select taxes by region
+Create the tax template first. In Tax Rule, choose sales or purchase, the company and the template. Add the conditions such as tax category, party or address. Check priority and dates. Test matching and nonmatching invoices in draft.
+
+account
+setup account|set up account|account setup|setup an account|create an account|configure account|add account|set up an account|how can i make account|make a new account|create accounts|account creation|accounts setup|setting up account|account in erpnext
+Do you mean a ledger account or a user login? For a ledger, open Chart of Accounts, choose the company and parent group, then click Add Child. Enter the name and account type. Leave Is Group off for a posting account and save. For a login, create a User and assign roles.
+
+ledger
+chart of accounts|ledger account|add child account|create expense ledger|new expense account|income account setup|account group|create a GL account|configure chart of accounts|add ledger|account tree|ledger setup|how do i add an account under expenses
+Open Chart of Accounts and choose the company. Select the parent group and click Add Child. Enter the account name, number if used and account type. Leave Is Group off to post transactions. Enable it only for a parent that will hold other accounts.
+
+user
+user account|new user|give a login to an employee|invite user|create login|create user account|setup login|user login setup|add a staff member to erpnext|create a system user
+Open User and add the person's email and name. Choose System User for Desk access. Assign only the roles needed for the job, save and send the invitation. Check the user's access with a test login.
+
+bank
+bank account|setup bank account|new bank ledger|bank account setup|add my bank|link company bank account|create bank account
+Create a ledger of type Bank under the correct asset group in Chart of Accounts. Open Bank Account, choose the bank and company, mark it as a company account and link the ledger. Save and check the account on a draft Payment Entry.
+
+accounting
+accounting setup|set up accounting|setup accounting|configure accounts for a new company|start accounting|initial accounts configuration|accounting checklist|configure accounting|setting up accounts for business
+Check the company, currency and fiscal year. Review the Chart of Accounts and default receivable, payable and bank accounts. Configure payment modes and tax templates. Enter verified opening balances, then test a sale, a purchase and a payment before going live.
+
+pick
+pick list|pick lists|picklist|use pick list|work with a pick list|use a picklist|create pick list|make a pick list|picking list|warehouse picking|how to pick items from sales order|steps to pick an order for delivery|picking goods for dispatch|what is a pick list for|pick list from sales order
+1. Open the submitted Sales Order and choose Create > Pick List.\n2. Check the company and purpose Delivery. Review the warehouse for each item.\n3. Record the quantities picked and any serial or batch numbers. Save and submit.\n4. Create a Delivery Note from the Pick List and verify the quantities before dispatch.
+
+pickTransfer
+pick materials for production|pick list for manufacturing|pick from work order|material transfer pick list|pick list for material transfer|pick raw materials
+For manufacturing, choose Material Transfer for Manufacture on the Pick List and fetch the Work Order items. For a transfer between stores use Material Transfer and a Material Request. Confirm locations and quantities, submit the list and create the Stock Entry.
+
+-sales
+sell products|selling cycle in erpnext|sales process|how to do sales|steps from quotation to payment|sales workflow|selling cycle|selling process in detail|how do i sell goods|sale cycle
+1. Send a Quotation if needed and confirm the Sales Order.\n2. Ship the actual quantities with a Delivery Note.\n3. Create a Sales Invoice from the delivery. Leave Update Stock off to avoid a second stock issue.\n4. Record the receipt in Payment Entry and check the outstanding amount.
+
+-partial
+partial delivery|deliver part of an order|order delivered in parts|partial deliveries|ship only part of my sales order|deliver fewer items|can i deliver in two shipments|partial dispatch
+Create a Delivery Note from the Sales Order. Reduce the quantity to what you actually ship and submit. Invoice that delivery. The rest stays open on the order. For example, shipping 6 of 10 leaves 4 to send on a later Delivery Note.
+
+-stock
+manage my stock|stock control|manage stock|track stock|inventory management|manage stock in erpnext|handle my inventory|control warehouse stock
+Set up stock Items and Warehouses. Record incoming goods with Purchase Receipt, transfers with Stock Entry and outgoing goods with Delivery Note. Use Stock Balance for quantities and Stock Ledger for movements. Investigate differences before using Stock Reconciliation.
+
+-buy
+purchase process|purchase workflow|how do i buy stock|buying cycle|purchase to payment|how does buying work|procurement cycle
+Create a Purchase Order for the supplier. Record accepted goods with a Purchase Receipt. Match the Purchase Invoice to the order and receipt. Pay through Payment Entry and check the remaining supplier balance.
+
+-collections
+receive a payment|customer paid|record customer payment|receive money against invoice|make a payment entry|customer pays an invoice|payment entry|customer payment
+Open the submitted Sales Invoice and create a Payment Entry. Choose Receive, check the customer and bank or cash account, and enter the amount received. Allocate it against the invoice and submit. Check the remaining outstanding amount.
+
+invoice
+sales invoice|create invoice|raise a bill for customer|invoice a customer|sales invoicing|how do I bill my customer|make sales invoice|invoice against delivery note
+Create a Sales Invoice from the order or Delivery Note. Check customer, quantities, rates, taxes and due date. Leave Update Stock off if the delivery already moved stock. Save, verify and submit, then record payment separately.
+
+order
+sales order|create customer order|record an order|confirm sales order|book an order for customer|create sales order|sales order setup
+Create a Sales Order from an accepted Quotation or enter the customer and items directly. Set quantities, rates, warehouse and delivery date. Check taxes and terms, then save and submit. Create a Delivery Note when you ship.
+
+delivery
+delivery note|ship an order|create a delivery note|send goods to customer|dispatch items|dispatch order|outward delivery
+From the submitted Sales Order choose Create > Delivery Note. Check the warehouse, shipped quantities and any serial or batch numbers. Submit to update stock. Invoice the delivery without moving the same stock twice.
+
+customer
+create customer|customer setup|add new customer|customer master|new client|make a customer|add customer in erpnext
+Open Customer and choose Add. Enter the customer name, type, customer group and territory. Save, add the contact and address, then verify that the customer can be selected on a draft Sales Order.
+
+item
+create item|new product|item master|add stock item|item setup|make an item|create a new inventory item
+Open Item and add a code, name, item group and stock unit. Enable Maintain Stock for inventory items. Check any serial or batch settings before the first transaction. Save and enter the opening balance separately.
+
+transit
+goods in transit|transit warehouse|truck is on the way|inward transfer|add to transit|warehouse transfer in transit
+Use a Material Transfer Stock Entry with Add to Transit and a transit warehouse. Submit the outward movement. When goods arrive, link the inward transfer through Stock Entry (Outward GIT), confirm the destination and quantity, and submit.
+
+reserve
+reserve stock|stock reservation|hold stock for a customer|reserve items for sales order|set aside inventory
+Enable stock reservation in Stock Settings. Mark Reserve Stock on the Sales Order items and submit. If automatic reservation is off, use Stock Reservation > Reserve. Check the Stock Reservation Entry. Deliver the items when they leave the warehouse.
+
+reorder
+automatic reorder|reorder level|auto material request|stock replenishment|automatic stock ordering|reorder stock
+Enable automatic reordering in Stock Settings. Set the warehouse, reorder level, quantity and request type on the Item. The scheduler checks projected quantity. At or below the threshold it can create a Material Request.
+
+repeat
+automatic monthly invoice|auto repeat|recurring invoice|monthly billing|repeat a sales invoice every month|schedule recurring sales invoices
+Use Auto Repeat. Select the source Sales Invoice and set Frequency to Monthly. Set a start date and repeat day. Check the next date and review a generated draft before enabling automatic submission.
+
+bundle
+product bundle|bundle inventory|sell items as a kit|bundle parent|sell grouped products
+Use a non-stock parent Item for the Product Bundle. Add the components and quantities. Check Packed Items and warehouses on the sale. Inventory moves for the individual stock components.
+
+customerAPI
+api to list active customers|list enabled customers with rest|api for active customers|get active customers|list all active customers|frappe api for active clients|list customers that are not disabled|write code to fetch active customers|customer list api|return active customers|python for active customers|rest endpoint to get enabled customers
+For enabled customers use disabled = 0. In Python use frappe.get_list("Customer", filters={"disabled": 0}, fields=["name", "customer_name"]). For REST send an authenticated GET to /api/resource/Customer with filters=[["disabled","=",0]]. URL encode the query parameters.
+
+api
+create api|whitelist a function|make an endpoint|custom api|write a frappe endpoint|api in frappe|create rest api|how do i expose a python method
+In your app add a Python function with @frappe.whitelist(). Check permissions and return only the fields needed. Call /api/method/my_app.api.my_method with authentication, replacing the dotted path with your function. Test with a restricted user.
+
+list
+frappe.get_list|frappe.get_all|get list vs get all|list records with permissions|permission checks on queries|query a doctype list|fetch a flat list
+Use frappe.get_list to return rows the current user can read. Pass filters and fields, or pluck="name" for a flat list. frappe.get_all skips permission checks. Avoid exposing it in a user-facing API.
+
+link
+filter link field|filter a link|frm.set_query|link dropdown filter|client script link field|link field query|restrict selectable items
+Use frm.set_query in setup or onload. For example, frm.set_query("customer", () => ({filters: {disabled: 0}})) limits the Customer link. For a child field, pass the table fieldname as the second argument. Enforce permissions on the server.
+
+queue
+background jobs|frappe.enqueue|queue a job|run task after commit|avoid duplicate jobs|deduplicate workers|schedule a background worker
+Use frappe.enqueue to run a task on a worker. Set enqueue_after_commit=True if the worker needs the saved data. To avoid duplicate queued or running jobs, use a stable job_id and deduplicate=True.
+
+savepoint
+rollback a single row|partial rollback|frappe savepoint|revert part of a transaction|database savepoint|undo one row in an import
+Use frappe.db.savepoint("row") before the operation. On a handled failure, call frappe.db.rollback(save_point="row"). Earlier database writes remain in the transaction. External effects are not undone.
+
+single
+get one setting|read a single doctype|fetch single value|frappe.db.get_single_value|read stock settings|get a single setting from database
+Use frappe.db.get_single_value for a Single DocType. For example, frappe.db.get_single_value("Stock Settings", "auto_indent") reads one setting without a document name.
+
+change
+check previous field value|field changed during validate|has_value_changed|compare old and new value|get_doc_before_save|previous document
+In validate use old = self.get_doc_before_save(). Check that old exists before comparing values. Use self.has_value_changed("status") to detect a change to status.
+
+greet
+hello|hey|hi|hi there|what can you do|good morning|hello frappemind
+I can explain ERPNext workflows and Frappe development. Ask a specific question about tax templates, accounts, stock, sales or a Python method.
+
+live
+show me my actual stock today|how much money is in my bank|show all my customers|give me the current stock balance|how many orders do we have today|open my site|what is my profit this month|list my unpaid invoices|current outstanding for my customer|check my sales right now|what was our revenue last month
+I cannot access your live records. I can explain the steps to check a report in ERPNext. Which document or report are you using?
+
+other
+what is the weather|write a poem|can you help|what is the capital of france|solve this equation|translate to english|explain it|what is the price of bitcoin|how do i fix this|i have a problem|tell me a joke|help with this|whats next|what do you mean|do it|how can I do that
+I need more detail. Please name the ERPNext document or Frappe method and describe the result you want.

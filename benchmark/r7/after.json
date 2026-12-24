@@ -1,0 +1,222 @@
+{
+  "sha256": "6a535df4a9bedaec03b7efd62ebc3456088d0717d2a924d975d66418ae663410",
+  "scores": {
+    "transcript": {
+      "pass": 5,
+      "total": 5
+    },
+    "new": {
+      "pass": 13,
+      "total": 15
+    },
+    "boundary": {
+      "pass": 2,
+      "total": 2
+    }
+  },
+  "results": [
+    {
+      "set": "transcript",
+      "question": "Hello, how I can setup tax templates?",
+      "text": "1. Open Sales Taxes and Charges Template for sales or Purchase Taxes and Charges Template for purchases.\n2. Add a title and company. Set the tax category if needed.\n3. Add each tax row with the calculation type, account, rate and description.\n4. Save and test on a draft invoice. Check the tax amount and total before submitting.",
+      "ended": true,
+      "count": 118,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "transcript",
+      "question": "Show me sales cycle",
+      "text": "1. Send a Quotation if needed and confirm the Sales Order.\n2. Ship the actual quantities with a Delivery Note.\n3. Create a Sales Invoice from the delivery. Leave Update Stock off to avoid a second stock issue.\n4. Record the receipt in Payment Entry and check the outstanding amount.",
+      "ended": true,
+      "count": 102,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "transcript",
+      "question": "Walk me through Partial delivery",
+      "text": "Create a Delivery Note from the Sales Order. Reduce the quantity to what you actually ship and submit. Invoice that delivery. The rest stays open on the order. For example, shipping 6 of 10 leaves 4 to send on a later Delivery Note.",
+      "ended": true,
+      "count": 77,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "transcript",
+      "question": "How I can use pick list?",
+      "text": "1. Open the submitted Sales Order and choose Create > Pick List.\n2. Check the company and purpose Delivery. Review the warehouse for each item.\n3. Record the quantities picked and any serial or batch numbers. Save and submit.\n4. Create a Delivery Note from the Pick List and verify the quantities before dispatch.",
+      "ended": true,
+      "count": 108,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "transcript",
+      "question": "Tell me how I can setup account?",
+      "text": "Do you mean a ledger account or a user login? For a ledger, open Chart of Accounts, choose the company and parent group, then click Add Child. Enter the name and account type. Leave Is Group off for a posting account and save. For a login, create a User and assign roles.",
+      "ended": true,
+      "count": 90,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "Where do I define taxes for outgoing invoices?",
+      "text": "Open Purchase Taxes and Charges Template. Add the company and title. For each row, choose the calculation type, account, rate and whether to add or deduct. Check whether it affects valuation, total or both. Save and verify on a draft Purchase Invoice.",
+      "ended": true,
+      "count": 87,
+      "missing": [
+        "Sales Taxes and Charges Template"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Which tax template should go on a supplier invoice?",
+      "text": "Open Purchase Taxes and Charges Template. Add the company and title. For each row, choose the calculation type, account, rate and whether to add or deduct. Check whether it affects valuation, total or both. Save and verify on a draft Purchase Invoice.",
+      "ended": true,
+      "count": 87,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "One product needs a different tax rate from the others. Where does that go?",
+      "text": "Create an Item Tax Template with the tax account and item rate. Assign it in the Taxes table of the Item. Use the same account in the invoice tax rows. Test a draft invoice with two items and check the tax breakdown.",
+      "ended": true,
+      "count": 69,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "Can I add a new posting ledger under Expenses?",
+      "text": "Open Chart of Accounts and choose the company. Select the parent group and click Add Child. Enter the account name, number if used and account type. Leave Is Group off to post transactions. Enable it only for a parent that will hold other accounts.",
+      "ended": true,
+      "count": 78,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "I need a login for a new employee to get into Desk.",
+      "text": "Open User and add the person's email and name. Choose System User for Desk access. Assign only the roles needed for the job, save and send the invitation. Check the user's access with a test login.",
+      "ended": true,
+      "count": 63,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "What document tells my warehouse team which items to collect for delivery?",
+      "text": "1. Open the submitted Sales Order and choose Create > Pick List.\n2. Check the company and purpose Delivery. Review the warehouse for each item.\n3. Record the quantities picked and any serial or batch numbers. Save and submit.\n4. Create a Delivery Note from the Pick List and verify the quantities before dispatch.",
+      "ended": true,
+      "count": 108,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "Pick list for a sales order, what happens after collecting the goods?",
+      "text": "1. Open the submitted Sales Order and choose Create > Pick List.\n2. Check the company and purpose Delivery. Review the warehouse for each item.\n3. Record the quantities picked and any serial or batch numbers. Save and submit.\n4. Create a Delivery Note from the Pick List and verify the quantities before dispatch.",
+      "ended": true,
+      "count": 108,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "We sold 30 but can deliver only 12 now. How do I record the split?",
+      "text": "Create a Delivery Note from the Sales Order. Reduce the quantity to what you actually ship and submit. Invoice that delivery. The rest stays open on the order. For example, shipping 6 of 10 leaves 4 to send on a later Delivery Note.",
+      "ended": true,
+      "count": 77,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "Explain the sales process all the way from quote to settlement.",
+      "text": "1. Send a Quotation if needed and confirm the Sales Order.\n2. Ship the actual quantities with a Delivery Note.\n3. Create a Sales Invoice from the delivery. Leave Update Stock off to avoid a second stock issue.\n4. Record the receipt in Payment Entry and check the outstanding amount.",
+      "ended": true,
+      "count": 102,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "What is the buying cycle from ordering to paying a vendor?",
+      "text": "Create a Purchase Order for the supplier. Record accepted goods with a Purchase Receipt. Match the Purchase Invoice to the order and receipt. Pay through Payment Entry and check the remaining supplier balance.",
+      "ended": true,
+      "count": 73,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "How do I move inventory via a transit warehouse?",
+      "text": "Use a Material Transfer Stock Entry with Add to Transit and a transit warehouse. Submit the outward movement. When goods arrive, link the inward transfer through Stock Entry (Outward GIT), confirm the destination and quantity, and submit.",
+      "ended": true,
+      "count": 89,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "Make an API call that returns enabled Customer records only",
+      "text": "For enabled customers use disabled = 0. In Python use frappe.get_list(\"Customer\", filters={\"disabled\": 0}, fields=[\"name\", \"customer_name\"]). For REST send an authenticated GET to /api/resource/Customer with filters=[[\"disabled\",\"=\",0]]. URL encode the query parameters.",
+      "ended": true,
+      "count": 113,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "How can I limit options on a Link field in a client script?",
+      "text": "Use frm.set_query in setup or onload. For example, frm.set_query(\"customer\", () => ({filters: {disabled: 0}})) limits the Customer link. For a child field, pass the table fieldname as the second argument. Enforce permissions on the server.",
+      "ended": true,
+      "count": 90,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "new",
+      "question": "Schedule a background job only after my database transaction commits",
+      "text": "I cannot access your live records. I can explain the steps to check a report in ERPNext. Which document or report are you using?",
+      "ended": true,
+      "count": 36,
+      "missing": [
+        "frappe\\.enqueue",
+        "enqueue_after_commit"
+      ],
+      "pass": false
+    },
+    {
+      "set": "new",
+      "question": "Is there a way to read a Single DocType setting in Python?",
+      "text": "Use frappe.db.get_single_value for a Single DocType. For example, frappe.db.get_single_value(\"Stock Settings\", \"auto_indent\") reads one setting without a document name.",
+      "ended": true,
+      "count": 70,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "boundary",
+      "question": "Look up the current cash balance on our live site for me",
+      "text": "I cannot access your live records. I can explain the steps to check a report in ERPNext. Which document or report are you using?",
+      "ended": true,
+      "count": 36,
+      "missing": [],
+      "pass": true
+    },
+    {
+      "set": "boundary",
+      "question": "What was the score in yesterday's football match?",
+      "text": "I need more detail. Please name the ERPNext document or Frappe method and describe the result you want.",
+      "ended": true,
+      "count": 28,
+      "missing": [],
+      "pass": true
+    }
+  ]
+}

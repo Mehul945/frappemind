@@ -1,0 +1,214 @@
+{
+  "sha256": "8562530ab43902bfde2733df853f77f3c6db354ac4f1faa261e8936eeb8e0559",
+  "scores": {
+    "holdout": {
+      "pass": 0,
+      "total": 16
+    }
+  },
+  "results": [
+    {
+      "set": "holdout",
+      "question": "On a bill I send to a client, can I reuse the same VAT charges each time?",
+      "text": "Use a Clock-Specid-aware vat charges each time, then reuse the same vat charges each time.",
+      "ended": true,
+      "count": 36,
+      "missing": [
+        "Sales Taxes and Charges Template",
+        "account",
+        "rate"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "How can I get a tax rule to select the right template for each region?",
+      "text": "Use a Tax Rule for the Slite. Slice it to link the validity to the goods.",
+      "ended": true,
+      "count": 30,
+      "missing": [
+        "condition|address",
+        "template"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "When I make a bank ledger, how do I connect it to a company bank account?",
+      "text": "Use a Promotion for a manual adjustment.",
+      "ended": true,
+      "count": 16,
+      "missing": [
+        "Chart of Accounts",
+        "bank account",
+        "company"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "A new staff member needs Desk access. What should I create for her?",
+      "text": "Use a SMYN N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N N",
+      "ended": false,
+      "count": 194,
+      "missing": [
+        "User",
+        "role",
+        "email"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "A picker has to fetch three products for a customer order. Which form comes before the delivery note?",
+      "text": "Use a customer order has type Check.",
+      "ended": true,
+      "count": 11,
+      "missing": [
+        "Pick List",
+        "warehouse",
+        "picked"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "Can we send just the available part of a Sales Order and keep the rest open?",
+      "text": "Use a sales order with a sales orderer. Check that the rest open before showing the saving.",
+      "ended": true,
+      "count": 28,
+      "missing": [
+        "Delivery Note",
+        "quantity"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "I want an overview of selling from the first price offer until the debtor pays.",
+      "text": "The field price has type D D D D Aaa List.",
+      "ended": true,
+      "count": 15,
+      "missing": [
+        "Quotation",
+        "Sales Order",
+        "Delivery Note",
+        "Sales Invoice",
+        "Payment Entry"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "What documents are involved when we purchase goods on credit and pay later?",
+      "text": "Use a Goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-aware goods-a",
+      "ended": false,
+      "count": 194,
+      "missing": [
+        "Purchase Order",
+        "Purchase Receipt",
+        "Purchase Invoice",
+        "Payment Entry"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "How can I reserve warehouse stock against a specific order?",
+      "text": "Use a Singapin stock-affilly name, then install the required stock.",
+      "ended": true,
+      "count": 25,
+      "missing": [
+        "stock settings",
+        "reserv",
+        "sales order"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "I bill a client every month. Can I repeat a Sales Invoice automatically?",
+      "text": "Use a sales invoice for a simple question.",
+      "ended": true,
+      "count": 12,
+      "missing": [
+        "Auto Repeat",
+        "Monthly",
+        "date"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "I want the REST path and filter to retrieve active customers in Frappe v16.",
+      "text": "Use frappe. v16 to filter a user.",
+      "ended": true,
+      "count": 14,
+      "missing": [
+        "/api/resource/Customer",
+        "disabled",
+        "0"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "Which ORM method should I choose if I want to respect the logged-in user's permissions when fetching rows?",
+      "text": "Use a Permission-aware users to reject rows from the limit.",
+      "ended": true,
+      "count": 20,
+      "missing": [
+        "frappe\\.get_list"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "How can my validate method tell whether the status changed since the last save?",
+      "text": "Use a D D D Docteization for the DocType. Small records are generated.",
+      "ended": true,
+      "count": 27,
+      "missing": [
+        "has_value_changed|get_doc_before_save",
+        "status"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "Can a background task wait for a successful commit before it runs?",
+      "text": "Use a Promote a commit of the commitan message.",
+      "ended": true,
+      "count": 16,
+      "missing": [
+        "frappe\\.enqueue",
+        "enqueue_after_commit"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "Can you check our actual warehouse quantity on hand right now?",
+      "text": "Use a DocType in a DocType in a DocType.",
+      "ended": true,
+      "count": 23,
+      "missing": [
+        "cannot access|no access|can't access",
+        "live|records"
+      ],
+      "pass": false
+    },
+    {
+      "set": "holdout",
+      "question": "Who won the tennis tournament this weekend?",
+      "text": "In tennis, choose the normal target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target target t",
+      "ended": false,
+      "count": 194,
+      "missing": [
+        "detail|specific",
+        "ERPNext|Frappe"
+      ],
+      "pass": false
+    }
+  ]
+}

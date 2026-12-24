@@ -1,8 +1,10 @@
-FrappeMind Chat · Revision 6 · Test
+FrappeMind Chat · Revision 7
 Previously named MiniMind Chat v16. Revision 3 retains its original name.
 An independent adaptation of MiniMind-3 by Jingyao Gong and contributors.
 https://github.com/jingyaogong/minimind
 https://huggingface.co/jingyaogong/minimind-3/tree/f92512d4cd6142fa9acc0d6022375049a8974bf6
+
+Revision 7 fine-tunes the existing Revision 2 checkpoint directly for single-question use in ERPNext and Frappe v16. The attention and feed-forward output weights in blocks 3 through 7 are updated by supervised training. The browser reconstructs the modified checkpoint from the original segments and a gzip-compressed binary difference. The training examples are maintained under training/r7 and tests/training. Revision 7 loads no retrieval index or guides. Previous versions are archived separately.
 
 The browser weights include two rounds of adaptation for short English instructions and arithmetic, then a separate low-rank training run on retrieved Frappe and ERPNext summaries and field definitions. In revision 2 the attention and feed-forward projection matrices in blocks 3 through 7 were fine-tuned directly from the earlier packed weights and quantized again for the browser. Revision 3 includes a second checkpoint for workflow summaries. Its compressed difference from revision 2 is applied locally and reversed for other lookups. The guided steps, examples and Mermaid diagrams are authored content. The vocabulary and merge rules come from the original tokenizer. MiniMind is distributed under Apache 2.0. This is an independent project without endorsement by the original authors.
 

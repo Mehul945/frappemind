@@ -1,0 +1,28 @@
+{
+  "parameters": 63912192,
+  "trainable": 18186240,
+  "bytes": 64235520,
+  "compressedBytes": 11840381,
+  "changedBytes": 16214646,
+  "baseSha256": "8562530ab43902bfde2733df853f77f3c6db354ac4f1faa261e8936eeb8e0559",
+  "sha256": "6a535df4a9bedaec03b7efd62ebc3456088d0717d2a924d975d66418ae663410",
+  "parts": [
+    "delta-00.bin",
+    "delta-01.bin",
+    "delta-02.bin",
+    "delta-03.bin",
+    "delta-04.bin",
+    "delta-05.bin",
+    "delta-06.bin",
+    "delta-07.bin",
+    "delta-08.bin",
+    "delta-09.bin",
+    "delta-10.bin",
+    "delta-11.bin",
+    "delta-12.bin",
+    "delta-13.bin",
+    "delta-14.bin",
+    "delta-15.bin",
+    "delta-16.bin"
+  ]
+}

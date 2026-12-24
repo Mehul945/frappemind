@@ -1,0 +1,121 @@
+#copyChat,
+#tryQwen {
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 9px;
+  white-space: nowrap;
+  padding: 7px 10px;
+  color: #12584b;
+  background: #edf6f1;
+}
+#copyChat svg {
+  width: 16px;
+  height: 16px;
+}
+#tryQwen {
+  background: transparent;
+  border: 1px solid #c4d9d1;
+}
+#tryQwen[aria-pressed="true"],
+#copyChat:hover:enabled,
+#tryQwen:hover {
+  background: #d9f1e6;
+}
+#labState {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #22574d;
+  margin-top: 9px;
+}
+.qwen-draft {
+  margin-top: 16px;
+  border-left: 3px solid #80bbaa;
+  padding: 6px 14px;
+}
+.qwen-draft strong {
+  font-size: 14px;
+  color: #0d6352;
+  display: block;
+}
+.qwen-draft p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.qwen-draft small {
+  font-size: 14px;
+  color: #666452;
+}
+.qwen-draft button {
+  margin-top: 8px;
+}
+.lab-primary {
+  padding: 10px 14px;
+  font-size: 15px;
+  border-radius: 9px;
+  color: white;
+  background: #115d53;
+}
+.lab-primary:not(:disabled):hover {
+  color: white;
+  background: #124d44;
+}
+#manualCopy {
+  width: 100%;
+  height: 42dvh;
+  font: 14px/1.5 monospace;
+}
+#modalBody input[type="file"] {
+  max-width: 100%;
+}
+@media (max-width: 620px) {
+  header b,
+  .version {
+    display: none;
+  }
+  header {
+    gap: 6px;
+  }
+  #chars {
+    display: none;
+  }
+  #scope {
+    max-width: 39%;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  #tryQwen {
+    padding: 7px;
+    font-size: 14px;
+  }
+  .toolbar {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 375px) {
+  #copyChat svg {
+    display: none;
+  }
+  #send {
+    padding: 0 11px;
+    min-width: 54px;
+  }
+  #tryQwen {
+    font-size: 13px;
+  }
+  #scope {
+    max-width: 34%;
+    font-size: 13px;
+  }
+}
+.references button.link {
+  display: block;
+  padding: 5px 0;
+  text-align: left;
+  font-size: 14px;
+}
+.qwen-draft summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: #165348;
+}

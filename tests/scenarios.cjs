@@ -1,6 +1,6 @@
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
-const { route: ask } = require("../reference/query.cjs");
+const { route: ask } = require("../reference/smart.cjs").smart;
 let n = 0;
 function expect(q, pattern, previous) {
   const p = ask(q, previous);

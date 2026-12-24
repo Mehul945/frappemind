@@ -1,30 +1,13 @@
 const fs = require("node:fs"),
   vm = require("node:vm"),
   assert = require("node:assert/strict");
-const ctx = vm.createContext({ console });
-const js = (f) => fs.readFileSync("dist/" + f + ".js", "utf8");
-vm.runInContext(
-  js("retrieve") +
-    "\n" +
-    js("dialogue") +
-    "\n" +
-    js("workflows") +
-    "\n" +
-    js("cases") +
-    [
-      "versions",
-      "schema-erpnext",
-      "schema-frappe",
-      "python-api",
-      "notes",
-      "knowledge",
-    ]
-      .map((f) => "\n" + js(f))
-      .join("") +
-    "\nthis.fn={planTurn:v16.route,basicPlan,lessons,getDoc,mermaidText}",
-  ctx,
-);
-const { planTurn, basicPlan, lessons, getDoc, mermaidText } = ctx.fn;
+const {
+  smart: { route: planTurn },
+  basicPlan,
+  lessons,
+  getDoc,
+  mermaidText,
+} = require("../reference/smart.cjs");
 const targets = {
   stock: [
     "How I manage my stock",

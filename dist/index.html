@@ -8,11 +8,12 @@
     />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self'; img-src data: 'self'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'self' blob: https://huggingface.co https://*.hf.co https://*.huggingface.co; img-src data: 'self'; base-uri 'none'; form-action 'none'"
     />
-    <title>FrappeMind Chat · 64M · Revision 5</title>
+    <title>FrappeMind Chat · 64M · Revision 6 · Test</title>
     <link rel="stylesheet" href="chat.css" />
     <link rel="stylesheet" href="reference.css" />
+    <link rel="stylesheet" href="testing.css" />
   </head>
   <body>
     <svg
@@ -111,8 +112,8 @@
         <div id="chats"></div>
         <div class="bottomSide">
           <button id="erase">Clear session</button>
-          <a href="revision-4.html" target="_blank" rel="noopener" class="link"
-            ><svg><use href="#external" /></svg>Open Revision 4</a
+          <a href="revision-5.html" target="_blank" rel="noopener" class="link"
+            ><svg><use href="#external" /></svg>Open Revision 5</a
           >
           <button id="about">
             <svg><use href="#info" /></svg>About this assistant
@@ -135,6 +136,14 @@
             <i></i><span>Loading 64M</span>
           </button>
           <button
+            id="copyChat"
+            aria-label="Copy chat"
+            title="Copy the entire chat as Markdown"
+            disabled
+          >
+            <svg><use href="#copy" /></svg>Copy chat
+          </button>
+          <button
             id="export"
             class="icon"
             title="Save chat as Markdown"
@@ -151,7 +160,8 @@
               <span class="logo"
                 ><svg><use href="#mark" /></svg
               ></span>
-              FrappeMind 64M · Revision 5 <span> / </span> Local assistant
+              FrappeMind 64M · Revision 6 · Test <span> / </span> Local
+              assistant
             </div>
             <h1>What are you working on?</h1>
             <p>
@@ -174,6 +184,13 @@
                 <option value="All">Both products</option>
                 <option>ERPNext</option>
                 <option>Frappe</option></select
+              ><button
+                id="tryQwen"
+                type="button"
+                aria-pressed="false"
+                title="Compare a local Qwen draft · click again to turn off"
+              >
+                Try Qwen 0.5B</button
               ><span class="push"></span><small id="chars"></small>
               <button
                 id="send"
@@ -185,6 +202,7 @@
               </button>
             </div>
           </form>
+          <div id="labState" role="status" hidden></div>
           <div id="loading" role="status">
             <span id="loadLabel">Loading FrappeMind and guides…</span>
             <progress
@@ -220,9 +238,13 @@
     <script src="python-api.js"></script>
     <script src="notes.js"></script>
     <script src="knowledge.js"></script>
+    <script src="semantic.js"></script>
+    <script src="api-plan.js"></script>
+    <script src="smart.js"></script>
     <script src="flow-ui.js"></script>
     <script src="model.js"></script>
     <script src="chat.js"></script>
+    <script src="lab.js"></script>
     <script src="frappemind-start.js"></script>
   </body>
 </html>

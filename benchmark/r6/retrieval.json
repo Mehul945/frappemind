@@ -1,0 +1,114 @@
+[
+  {
+    "question": "Why was a replenishment request raised even though I still see units in the store?",
+    "expected": "note/reorder",
+    "r5": "note/reorder",
+    "r6": "note/reorder",
+    "source": "Automatic stock replenishment\nERPNext checks projected quantity for the warehouse or warehouse group on the Item’s reorder row. When it reaches or falls below the configured threshold, the scheduler can create a Material Request of the selected type. Check the automatic reorder setting in Stock Settings, then compare open demand and incoming stock. For example, 30 on hand minus 24 reserved leaves 6 projected. A level of 8 can trigger a request even with 30 on the shelf."
+  },
+  {
+    "question": "How does ERPNext decide where to shelve an incoming item when multiple putaway rules tie?",
+    "expected": "note/putaway",
+    "r5": "note/putaway",
+    "r6": "note/putaway",
+    "source": "Putaway rules and warehouse capacity\nERPNext considers eligible warehouses with spare capacity for the item. Lower priority numbers go first. For equal priorities, the warehouse with the most free space comes first. A receipt can split across warehouses as each fills up. Check the rule’s capacity, stock unit and current balance if goods go to an unexpected location."
+  },
+  {
+    "question": "I'm selling three accessories as one kit. Which item codes should lose stock?",
+    "expected": "note/bundle",
+    "r5": "note/bundle",
+    "r6": "note/bundle",
+    "source": "Product Bundle inventory\nUse a non-stock parent Item with Maintain Stock cleared. The parent sets the selling price. Add the physical components and quantities to the Product Bundle, then check the Packed Items rows and warehouses before delivery. Inventory moves for the stock components when you post the stock transaction. To hold the assembled product itself in stock, review a BOM and assembly process instead."
+  },
+  {
+    "question": "The buyer hasn't collected the goods yet. How do I earmark inventory against their order?",
+    "expected": "note/reserve",
+    "r5": "note/reserve",
+    "r6": "note/reserve",
+    "source": "Reserve stock for a Sales Order\nEnable stock reservation in Stock Settings. Mark Reserve Stock on the relevant Sales Order lines and submit the order. For manual reservation choose Stock Reservation → Reserve, confirm the warehouse and quantity, then review the Stock Reservation Entry. If automatic reservation is active, check existing entries first. A reservation holds units for the customer. They stay in the warehouse until a delivery posts."
+  },
+  {
+    "question": "How do I know what is still on the truck after dispatch from our warehouse?",
+    "expected": "note/transit",
+    "r5": "note/transit",
+    "r6": "note/transit",
+    "source": "Goods in transit\nCreate an outward Material Transfer Stock Entry and enable Add to Transit. Use a transit warehouse as the target, check quantities and submit. At receipt, create an inward Material Transfer linked to the original via Stock Entry (Outward GIT). Verify the actual receiving warehouse and quantities before submitting. The second entry moves those units out of transit."
+  },
+  {
+    "question": "Our invoices repeat every month. Do we have to enter each one manually?",
+    "expected": "note/repeat",
+    "r5": "Reference",
+    "r6": "note/repeat",
+    "source": "Recurring invoices with Auto Repeat\nUse Auto Repeat for a recurring Sales Invoice. Choose the reference DocType and source document, set Frequency to Monthly and select the start date and repeat day. Review the next scheduled date. Leave automatic submission off while testing, then check the first generated invoice for dates, amounts and taxes."
+  },
+  {
+    "question": "If a supplier charges freight, can I divide it according to amount instead of units?",
+    "expected": "note/landedBasis",
+    "r5": "note/landedBasis",
+    "r6": "note/landedBasis",
+    "source": "Landed cost allocation\nIn the Landed Cost Voucher, set Distribute Charges Based On to Amount to allocate by line value. Qty weights the split by units. Distribute Manually lets you specify the allocation. For two eligible lines worth 300 and 100, an extra 40 splits into 30 and 10 by amount. Review the resulting item charges before submitting."
+  },
+  {
+    "question": "The shelves don't match what the system shows. How do we record the physical count?",
+    "expected": "counting|count",
+    "r5": "counting",
+    "r6": "counting",
+    "source": "Physical stock count\nCompare the physical count against the recorded quantity for an item and warehouse. Check missed transactions. Post the actual count with Stock Reconciliation only after investigation.\nPick a cutoff Use the same warehouse, stock unit, date and time for the system quantity and the physical count.\nInvestigate first Trace the latest receipts, shipments, transfers and returns. Correct missing or wrong source transactions through the appropriate process.\nReconcile a confirmed difference Choose Stock Reconciliation. Enter the actual count for the item and warehouse. Review valuation, the difference account and any serial or batch details.\nRecheck After approval and submission, check the ledger and balance at the same cutoff. Keep a record of why the count differed."
+  },
+  {
+    "question": "What's the Python way to fetch a single setting without a document ID?",
+    "expected": "note/single",
+    "r5": "getdoc",
+    "r6": "getdoc",
+    "source": "frappe.get_doc\nLoad a document by DocType and name. Check user permissions before returning selected fields to the caller. The document includes child rows.\ndoc = frappe.get_doc(\"Sales Order\", order_name)\ndoc.check_permission(\"read\")"
+  },
+  {
+    "question": "Can I retrieve customer names in one flat list instead of getting a set of dictionaries?",
+    "expected": "note/pluck",
+    "r5": "note/pluck",
+    "r6": "note/pluck",
+    "source": "Fetch a flat list of one column\nUse pluck with frappe.get_list to return the values of one field as a flat list. For document IDs, use name. For customer display names, use customer_name. The query applies user permissions. Use pagination for more rows.\nids = frappe.get_list(\"Customer\", pluck=\"name\", page_length=50)\nlabels = frappe.get_list(\"Customer\", pluck=\"customer_name\", page_length=50)"
+  },
+  {
+    "question": "Which two flags prevent a background job being queued twice?",
+    "expected": "note/duplicateJob",
+    "r5": "note/duplicateJob",
+    "r6": "note/duplicateJob",
+    "source": "Deduplicate background jobs\nPass a stable job_id and deduplicate=True to frappe.enqueue. Frappe skips another job with that ID while it is queued or running. A completed job can run again. Make the worker safe to retry and choose a distinct ID for each unit of work.\nfrappe.enqueue(\"my_app.jobs.sync_order\",\n    job_id=f\"order-{doc.name}\", deduplicate=True,\n    order=doc.name)"
+  },
+  {
+    "question": "In validate how can I check what the value used to be before this edit?",
+    "expected": "note/changed",
+    "r5": "controller",
+    "r6": "note/changed",
+    "source": "Inspect changes during validation\nInside validate, call self.get_doc_before_save() for the previous document and self.has_value_changed(fieldname) for the comparison. Guard the previous document first. On a new record there may be no earlier version and has_value_changed can return True.\ndef validate(self):\n    old = self.get_doc_before_save()\n    if old and self.has_value_changed(\"status\"):\n        previous_status = old.status"
+  },
+  {
+    "question": "If I launch a worker while saving, how do I ensure it waits for the database commit?",
+    "expected": "note/commitJob",
+    "r5": "note/commitJob",
+    "r6": "note/commitJob",
+    "source": "Queue work after commit\nPass enqueue_after_commit=True to frappe.enqueue. Frappe registers the enqueue operation for a successful commit, so the worker can load the saved document. Pass the document name and reload it in the worker. A full rollback discards the pending enqueue.\nfrappe.enqueue(\"my_app.jobs.sync_order\",\n    order=doc.name, enqueue_after_commit=True)"
+  },
+  {
+    "question": "How can I discard a failed row without losing earlier writes in this import?",
+    "expected": "note/savepoint",
+    "r5": "import",
+    "r6": "import",
+    "source": "Data Import\nChoose the DocType and insert or update mode. Download its template. Keep document IDs for updates. Validate a small sample and resolve errors before importing the full file."
+  },
+  {
+    "question": "I already loaded my doc and another worker updated it. How do I refresh from the database?",
+    "expected": "note/reload",
+    "r5": "note/reload",
+    "r6": "note/reload",
+    "source": "Refresh a Python document\nCall doc.reload() to reload the existing Python Document from the database. This replaces in-memory values. Save or set aside any unsaved changes first. Check the transaction’s visibility if a change made by another worker still does not appear.\ndoc.reload()\nstatus = doc.status"
+  },
+  {
+    "question": "Can get_all leak records a signed-in user doesn't have permission to see?",
+    "expected": "note/perms|getlist",
+    "r5": "note/perms",
+    "r6": "note/perms",
+    "source": "List query permissions\nfrappe.get_list applies the user’s permissions. frappe.get_all skips those permission checks, so keep it out of user-facing lookups unless your code separately enforces access. Limit requested fields, apply filters and paginate the result.\nrows = frappe.get_list(\"Task\", fields=[\"name\", \"subject\"],\n    filters={\"status\": \"Open\"}, page_length=20)"
+  }
+]

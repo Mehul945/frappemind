@@ -277,6 +277,61 @@ async function main() {
     modal.close ||= function () {
       this.open = false;
     };
+    assert(await run("semanticReady"), "Missing local search embeddings");
+    let copied = "";
+    Object.defineProperty(w.navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          copied = text;
+        },
+      },
+    });
+    const all = w.document.getElementById("copyChat");
+    assert(all.disabled);
+    w.document.getElementById("tryQwen").click();
+    assert(modal.open && modal.textContent.includes("491 MB"));
+    modal.close();
+    const apiTurn = await ask("Create api to list active customers");
+    assert.equal(apiTurn.api.filters.disabled, 0);
+    assert.match(apiTurn.code, /frappe\.get_list\(\s+"Customer"/);
+    assert.match(apiTurn.api.url, /^\/api\/resource\/Customer\?/);
+    assert(
+      !w.document
+        .querySelector(".turn:last-child .body")
+        .textContent.includes("Sales Order"),
+    );
+    assert.equal(w.document.querySelectorAll(".turn:last-child pre").length, 3);
+    const next = await ask("Now include territory and limit to 15");
+    assert.equal(next.api.limit, 15);
+    assert(next.api.fields.includes("territory"));
+    assert.equal(next.api.filters.disabled, 0);
+    await ask("How do I move goods in transit?", undefined, true);
+    assert(!all.disabled);
+    await all.onclick();
+    assert.equal(copied, run("chatMarkdown()"));
+    for (const required of [
+      "Create api to list active customers",
+      "Now include territory",
+      "GET /api/resource/Customer",
+      "@frappe.whitelist",
+      "github.com/frappe/erpnext",
+      "flowchart TD",
+      "https://docs.frappe.io/",
+    ])
+      assert(copied.includes(required), required);
+    assert(!copied.includes("Sales Order"));
+    w.navigator.clipboard.writeText = async () => {
+      throw Error("denied");
+    };
+    await all.onclick();
+    assert(modal.open);
+    assert.equal(w.document.getElementById("manualCopy").value, copied);
+    modal.close();
+    run("changeChat(null)");
+    assert(all.disabled);
+    console.log(
+      "Copy chat, fallback, API owner, pagination and model dialog passed",
+    );
     const search = (term) => {
       w.document.getElementById("openSources").click();
       const input = modal.querySelector("input");

@@ -1,4 +1,4 @@
-FrappeMind Chat · Revision 5
+FrappeMind Chat · Revision 6 · Test
 Previously named MiniMind Chat v16. Revision 3 retains its original name.
 An independent adaptation of MiniMind-3 by Jingyao Gong and contributors.
 https://github.com/jingyaogong/minimind
@@ -911,6 +911,41 @@ Public License instead of this License.  But first, please read
 The MIT License (MIT)
 
 Copyright (c) 2014 - 2022 Knut Sveidqvist
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Revision 6 additions
+
+The optional browser CPU runtime uses @wllama/wllama 4.1.0 by Xuan Son NGUYEN and contributors. See engine/WLLAMA-LICENSE.txt. Its WebAssembly file is gzip-compressed and stored as four parts. It includes llama.cpp by Georgi Gerganov and contributors (MIT).
+https://github.com/ngxson/wllama
+https://github.com/ggml-org/llama.cpp
+
+A user can choose to download Qwen2.5-0.5B-Instruct Q4_K_M from the official Qwen release. The model is not redistributed here.
+https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67
+
+The semantic lookup contains a four-bit English subset derived from minishlab/potion-base-8M by Minish Lab and contributors (MIT).
+https://huggingface.co/minishlab/potion-base-8M/tree/bf8b056651a2c21b8d2565580b8569da283cab23
+
+MIT license for the above MIT components
+
+Copyright (c) Minish Lab and contributors
+Copyright (c) 2023-2026 The ggml authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

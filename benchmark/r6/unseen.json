@@ -1,0 +1,18 @@
+[
+ ["Why was a replenishment request raised even though I still see units in the store?", "note/reorder"],
+ ["How does ERPNext decide where to shelve an incoming item when multiple putaway rules tie?", "note/putaway"],
+ ["I'm selling three accessories as one kit. Which item codes should lose stock?", "note/bundle"],
+ ["The buyer hasn't collected the goods yet. How do I earmark inventory against their order?", "note/reserve"],
+ ["How do I know what is still on the truck after dispatch from our warehouse?", "note/transit"],
+ ["Our invoices repeat every month. Do we have to enter each one manually?", "note/repeat"],
+ ["If a supplier charges freight, can I divide it according to amount instead of units?", "note/landedBasis"],
+ ["The shelves don't match what the system shows. How do we record the physical count?", "counting|count"],
+ ["What's the Python way to fetch a single setting without a document ID?", "note/single"],
+ ["Can I retrieve customer names in one flat list instead of getting a set of dictionaries?", "note/pluck"],
+ ["Which two flags prevent a background job being queued twice?", "note/duplicateJob"],
+ ["In validate how can I check what the value used to be before this edit?", "note/changed"],
+ ["If I launch a worker while saving, how do I ensure it waits for the database commit?", "note/commitJob"],
+ ["How can I discard a failed row without losing earlier writes in this import?", "note/savepoint"],
+ ["I already loaded my doc and another worker updated it. How do I refresh from the database?", "note/reload"],
+ ["Can get_all leak records a signed-in user doesn't have permission to see?", "note/perms|getlist"]
+]

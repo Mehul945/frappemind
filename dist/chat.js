@@ -91,7 +91,7 @@ $("modal").onclick = (e) => {
   }
 };
 $("about").onclick = $("state").onclick = () => {
-  const box = modal("FrappeMind Chat · Revision 5");
+  const box = modal("FrappeMind Chat · Revision 6 · Test");
   node(
     box,
     "p",
@@ -101,12 +101,12 @@ $("about").onclick = $("state").onclick = () => {
   node(
     box,
     "p",
-    "For 22 workflows, FrappeMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 4 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
+    "For 22 workflows, FrappeMind uses specialized weights to write a short overview from a selected topic. The steps, example, diagram and links come from curated guides. For supported calculations, a local calculator tracks order quantities, payments and warehouse balances from this conversation. The figures are estimates based on your entries. Use Reset figures to start another case. Use the sidebar to open Revision 5 separately. For specific lookups the original model uses one guide or field. The model often repeats learned wording. A reference label marks direct notes or a fallback.",
   );
   node(
     box,
     "p",
-    "Search v16 sources covers 10,350 fields in 868 standard DocTypes, 437 Python API entries and 26 topic guides. The original 81 guides and manual links remain available. A v16 source label means the answer comes directly from indexed material. The 4B comparison model is only used in a separate local experiment. Follow-ups can reuse the last topic or DocType. This small model may misunderstand questions or give an incomplete answer.",
+    "Search v16 sources covers 10,350 fields in 868 standard DocTypes, 437 Python API entries and 26 topic guides. The original 81 guides and manual links remain available. A v16 source label means the answer comes directly from indexed material. Semantic search compares the wording of questions and guides. List APIs are built from standard DocType fields. Try Qwen 0.5B downloads a separate experimental model on request. Its draft can contain errors. Follow-ups can reuse the last topic or DocType. This small model may misunderstand questions or give an incomplete answer.",
   );
   node(box, "h3", "Your data");
   node(
@@ -148,7 +148,8 @@ function buttons() {
   $("send").textContent = busy ? "Stop" : "Send";
   $("send").title = busy ? "Stop generating" : "Send message";
   $("send").setAttribute("aria-label", $("send").title);
-  $("export").disabled = !current?.turns.length || !!busy;
+  $("copyChat").disabled = $("export").disabled =
+    !current?.turns.length || !!busy;
   $("erase").hidden = !conversations.length;
   $("scope").disabled = !!busy;
 }
@@ -156,6 +157,7 @@ function scroll() {
   scrollBox.scrollTop = scrollBox.scrollHeight;
 }
 function changeChat(c) {
+  lab.clearPending();
   if (busy) stop();
   current = c;
   thread.replaceChildren();
@@ -238,7 +240,21 @@ async function copy(value) {
       ok = document.execCommand("copy");
     } catch {}
     field.remove();
-    notice(ok ? "Copied" : "Select the text to copy it manually.");
+    if (ok) notice("Copied");
+    else {
+      const box = modal("Copy text");
+      node(
+        box,
+        "p",
+        "Clipboard access is unavailable. The text is selected. Use your device’s Copy command.",
+      );
+      const field = node(box, "textarea");
+      field.id = "manualCopy";
+      field.readOnly = true;
+      field.value = value;
+      field.focus();
+      field.select();
+    }
   }
 }
 function fieldTable(p, rows) {
@@ -357,6 +373,16 @@ function showEvidence(t) {
   );
 }
 function toText(t) {
+  const parts = [primaryText(t)];
+  if (t.draft)
+    parts.push(
+      "### Qwen 0.5B · experimental draft",
+      t.draftWarning || "",
+      t.draft,
+    );
+  return parts.join("\n\n");
+}
+function primaryText(t) {
   if (t.mode === "Stopped") return t.text;
   if (t.ref)
     return [
@@ -381,6 +407,14 @@ function toText(t) {
   return [
     t.stepName,
     t.text,
+    t.api &&
+      "\nBuilt-in REST\n\n~~~http\nGET " +
+        t.api.url +
+        "\n~~~\n\nCustom endpoint\n\n~~~http\nGET " +
+        t.api.method +
+        "\n~~~",
+    t.api &&
+      "Database API — https://docs.frappe.io/framework/user/en/api/database",
     ...(t.schemaRefs || []).map(
       (id) => getDoc(id).title + " — " + getDoc(id).url,
     ),
@@ -414,6 +448,17 @@ function renderTurn(t) {
   return ui;
 }
 function finishUI(t, ui) {
+  renderAnswer(t, ui);
+  if (t.moreSources?.length && t.mode !== "Stopped") {
+    const alternatives = node(ui.body, "details", null, "references");
+    node(alternatives, "summary", "Other possible matches");
+    for (const r of t.moreSources)
+      button(alternatives, r.title, () => send(r.title, r.id), "link");
+  }
+  if (t.draft) lab.drawDraft(t, ui.body);
+  else if (t === current?.turns.at(-1)) lab.compare(t, ui.body);
+}
+function renderAnswer(t, ui) {
   const d = getDoc(t.docId);
   ui.label.textContent = t.mode;
   ui.response.textContent = t.text;
@@ -437,9 +482,24 @@ function finishUI(t, ui) {
       ui.body,
       d.fields.filter((f) => !t.required || f[4]),
     );
+  if (t.api) {
+    for (const [label, url] of [
+      ["Built-in REST request", t.api.url],
+      ["Custom endpoint after installation", t.api.method],
+    ]) {
+      const bar = node(ui.body, "div", null, "snippet");
+      node(bar, "span", label);
+      button(bar, "Copy URL", () => copy(url), "link", "copy");
+      node(ui.body, "pre", "GET " + url);
+    }
+  }
   if (t.code) {
     const bar = node(ui.body, "div", null, "snippet");
-    node(bar, "span", "Reference example · adapt before use");
+    node(
+      bar,
+      "span",
+      t.api ? "Python · my_app/api.py" : "Reference example · adapt before use",
+    );
     button(bar, "Copy code", () => copy(t.code), "link", "copy");
     node(ui.body, "pre", t.code);
   }
@@ -490,7 +550,7 @@ function finishUI(t, ui) {
       );
     return;
   }
-  if (d?.answer && d.answer !== t.text) {
+  if (!t.api && d?.answer && d.answer !== t.text) {
     const detail = node(ui.body, "details");
     detail.open = !!t.steps;
     node(
@@ -501,7 +561,14 @@ function finishUI(t, ui) {
     node(detail, "p", d.answer);
   }
   const foot = node(ui.body, "div", null, "foot");
-  if (d) {
+  if (t.api) {
+    external(foot, "REST API", d.url);
+    external(
+      foot,
+      "Database API",
+      "https://docs.frappe.io/framework/user/en/api/database",
+    );
+  } else if (d) {
     button(foot, "1 · " + d.title, () => showEvidence(t), "source");
     external(foot, d.kind === "DocType" ? "Source" : "Manual", d.url);
   }
@@ -509,7 +576,7 @@ function finishUI(t, ui) {
   if (t.mode === "Stopped")
     button(foot, "Try again", () => send(t.question), "link");
   const hints = node(ui.body, "div", null, "hints");
-  if (t.mode === "Stopped") return;
+  if (t.mode === "Stopped" || t.api) return;
   if (t.memory && t.clarify)
     button(hints, "Reset figures", () => send("Reset figures"));
   if (t.origin) {
@@ -556,13 +623,20 @@ function finishUI(t, ui) {
       send("Show the fields for " + getDoc(t.tableId).title, t.tableId),
     );
 }
-$("export").onclick = () => {
-  if (!current) return;
-  const str =
+function chatMarkdown() {
+  return (
     "# FrappeMind Chat · Frappe and ERPNext v16\n\n" +
     current.turns
       .map((t) => "## " + t.question + "\n\n" + t.mode + "\n\n" + toText(t))
-      .join("\n\n");
+      .join("\n\n")
+  );
+}
+$("copyChat").onclick = () => {
+  if (current?.turns.length && !busy) return copy(chatMarkdown());
+};
+$("export").onclick = () => {
+  if (!current) return;
+  const str = chatMarkdown();
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([str], { type: "text/markdown" }));
   link.download = "FrappeMind-chat.md";
@@ -619,12 +693,25 @@ function send(question, force) {
   }
   current.scope = $("scope").value;
   app.classList.remove("landing");
+  lab.clearPending();
   const prev = current.turns.at(-1),
     plan = force?.startsWith("step/")
       ? planTurn(question, { lessonKey: force.split("/")[1] }, current.scope)
-      : v16.route(question, prev, current.scope, force);
+      : smart.route(question, prev, current.scope, force);
   const turn = {
     ...plan,
+    comparisonSource: smart.evidence(plan),
+    moreSources:
+      !force &&
+      !plan.lessonKey &&
+      !plan.api &&
+      !plan.ref &&
+      smart.evidence(plan)
+        ? semantic
+            .rank(question, current.scope)
+            .filter((r) => r.id !== plan.docId && r.score > 0.45 && r.hits >= 2)
+            .slice(0, 2)
+        : [],
     question,
     docId: plan.docId || plan.source,
     tableId: plan.tableId,
@@ -781,4 +868,11 @@ for (const [key, label, q] of examples) {
   );
   b.title = q;
 }
-changeChat(null);
+
+const semanticReady = semantic
+  .load()
+  .then(() => true)
+  .catch(() => {
+    notice("Semantic search unavailable. Using standard lookup.");
+    return false;
+  });
